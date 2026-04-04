@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage Marbella — VinceVastgoed</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { navy:'#0A1628','navy-mid':'#1B3A5C', gold:'#C8A96E', cream:'#F5F4F0' },
+        fontFamily: { display:['"Cormorant Garamond"','serif'], body:['"DM Sans"','sans-serif'] }
+      }}
+    }
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background-color:#F5F4F0;font-family:'DM Sans',sans-serif;color:#0A1628;overflow-x:hidden}
+    body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+    .glass{background:rgba(255,255,255,0.70);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.88);box-shadow:0 4px 24px rgba(10,22,40,0.07),0 1px 4px rgba(10,22,40,0.04),inset 0 1px 0 rgba(255,255,255,0.95)}
+    .glass-warm{background:rgba(255,252,248,0.78);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.90);box-shadow:0 4px 24px rgba(10,22,40,0.07),0 1px 4px rgba(10,22,40,0.04),inset 0 1px 0 rgba(255,255,255,0.95)}
+    .glass-pill{background:rgba(255,255,255,0.88);backdrop-filter:blur(20px) saturate(200%);-webkit-backdrop-filter:blur(20px) saturate(200%);border:1px solid rgba(255,255,255,0.96);box-shadow:0 8px 32px rgba(10,22,40,0.11),0 2px 8px rgba(10,22,40,0.06),inset 0 1px 0 rgba(255,255,255,1)}
+
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+
+    @keyframes bob{0%,100%{transform:translateY(0px) rotate(0deg)}33%{transform:translateY(-9px) rotate(0.5deg)}66%{transform:translateY(-5px) rotate(-0.3deg)}}
+    @keyframes bob2{0%,100%{transform:translateY(0px)}50%{transform:translateY(-7px)}}
+    .bob1{animation:bob 6s ease-in-out infinite}
+    .bob2{animation:bob2 8s ease-in-out infinite 1.2s}
+
+    @keyframes riseUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeRight{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes fadeLeft{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+    .rise{animation:riseUp 0.75s cubic-bezier(0.22,1,0.36,1) both}
+    .right{animation:fadeRight 0.75s cubic-bezier(0.22,1,0.36,1) both}
+    .left{animation:fadeLeft 0.75s cubic-bezier(0.22,1,0.36,1) both}
+    .d0{animation-delay:0ms}.d1{animation-delay:100ms}.d2{animation-delay:200ms}.d3{animation-delay:300ms}.d4{animation-delay:400ms}.d5{animation-delay:500ms}.d6{animation-delay:600ms}
+
+    .nav-wrap{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(245,244,240,0.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(10,22,40,0.07);transition:box-shadow 0.3s ease}
+    .nav-wrap.scrolled{box-shadow:0 2px 28px rgba(10,22,40,0.09)}
+    .nav-inner{max-width:1240px;margin:0 auto;padding:0 44px;height:70px;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#0A1628;letter-spacing:-0.01em;text-decoration:none}
+    .nav-links{display:flex;gap:38px;align-items:center}
+    .nav-link{position:relative;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;color:#0A1628;text-decoration:none;opacity:0.62;transition:opacity 0.2s ease;cursor:pointer}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#C8A96E;transition:width 0.25s ease}
+    .nav-link:hover{opacity:1}.nav-link:hover::after{width:100%}
+    .nav-link:focus-visible{outline:2px solid #C8A96E;outline-offset:4px;border-radius:2px}
+
+    .btn-navy{background:#0A1628;color:white;border:none;padding:12px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:0.025em;cursor:pointer;box-shadow:0 4px 20px rgba(10,22,40,0.28);transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease;display:inline-flex;align-items:center}
+    .btn-navy:hover{background:#1B3A5C;transform:translateY(-2px);box-shadow:0 8px 32px rgba(10,22,40,0.38)}
+    .btn-navy:active{transform:translateY(0)}.btn-navy:focus-visible{outline:2px solid #C8A96E;outline-offset:3px}
+    .btn-ghost{background:transparent;color:#0A1628;border:1px solid rgba(10,22,40,0.20);padding:11px 24px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:400;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:border-color 0.2s ease,background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1)}
+    .btn-ghost:hover{border-color:#C8A96E;background:rgba(200,169,110,0.07);transform:translateY(-2px)}
+    .btn-ghost:active{transform:translateY(0)}.btn-ghost:focus-visible{outline:2px solid #C8A96E;outline-offset:3px}
+    .btn-gold-ghost{background:transparent;color:#C8A96E;border:1px solid rgba(200,169,110,0.45);padding:11px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:400;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:border-color 0.2s ease,background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1)}
+    .btn-gold-ghost:hover{border-color:#C8A96E;background:rgba(200,169,110,0.10);transform:translateY(-2px)}
+    .btn-gold-ghost:focus-visible{outline:2px solid #C8A96E;outline-offset:3px}
+
+    .hbadge{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,rgba(200,169,110,0.16),rgba(200,169,110,0.07));border:1px solid rgba(200,169,110,0.38);border-radius:100px;padding:6px 15px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:#8B6811;letter-spacing:0.07em;text-transform:uppercase}
+    .section-label{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .section-label-bar{width:3px;height:28px;background:linear-gradient(to bottom,#C8A96E,rgba(200,169,110,0.15));border-radius:2px;flex-shrink:0}
+    .section-label-text{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#C8A96E}
+    .gold-line{width:48px;height:2px;background:linear-gradient(90deg,#C8A96E,rgba(200,169,110,0.2));border-radius:1px}
+
+    .exp-card{transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s ease}
+    .exp-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(10,22,40,0.13),0 6px 20px rgba(10,22,40,0.07),inset 0 1px 0 rgba(255,255,255,0.95)}
+
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#F5F4F0}
+    ::-webkit-scrollbar-thumb{background:#C4D4E3;border-radius:10px}
+
+    /* Page-specific: chapter cards */
+    .chapter-card{border-radius:20px;overflow:hidden;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s ease}
+    .chapter-card:hover{transform:translateY(-8px);box-shadow:0 32px 72px rgba(10,22,40,0.14),0 8px 24px rgba(10,22,40,0.07)}
+
+    /* Terracotta stat chip */
+    .stat-chip{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 28px;border-radius:16px;border:1px solid rgba(10,22,40,0.10)}
+
+    @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+    .scroll-line{animation:scrollLine 2.2s ease-in-out infinite}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const PAGES = [
+  ['Home',         'index.html'],
+  ['Werkervaring', 'stage-werkervaring.html'],
+  ['Profilering',  'honours-traject.html'],
+  ['Contact',      'contact.html'],
+];
+const CURRENT = 'stage-werkervaring.html';
+
+function useReveal(threshold = 0.12) {
+  const ref = useRef(null);
+  const [vis, setVis] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVis(true); io.disconnect(); }
+    }, { threshold });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return [ref, vis];
+}
+
+/* ── Nav ─────────────────────────────────────────────────── */
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const h = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', h, { passive: true });
+    return () => window.removeEventListener('scroll', h);
+  }, []);
+  return (
+    <nav className={`nav-wrap${scrolled ? ' scrolled' : ''}`}>
+      <div className="nav-inner">
+        <a href="index.html" className="nav-logo">Vince<span style={{color:'#C8A96E'}}>.</span></a>
+        <div className="nav-links">
+          {PAGES.map(([label, href]) => (
+            <a key={href} href={href} className="nav-link"
+              style={href === CURRENT ? {opacity:1, borderBottom:'1.5px solid #C8A96E', paddingBottom:2} : {}}
+            >{label}</a>
+          ))}
+        </div>
+        <a href="contact.html" className="btn-navy" style={{textDecoration:'none'}}>Neem contact op</a>
+      </div>
+    </nav>
+  );
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+function Footer() {
+  return (
+    <footer style={{padding:'28px 44px',background:'#0A1628',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+      <span style={{fontFamily:'Cormorant Garamond',fontSize:19,fontWeight:600,color:'rgba(255,255,255,0.9)'}}>Vince<span style={{color:'#C8A96E'}}>.</span></span>
+      <span style={{fontFamily:'DM Sans',fontSize:12,color:'rgba(255,255,255,0.32)'}}>© 2024 VinceVastgoed — Hogeschool Rotterdam</span>
+      <span style={{fontFamily:'DM Sans',fontSize:12,color:'rgba(255,255,255,0.32)',letterSpacing:'0.05em'}}>Vastgoedkunde · Honours</span>
+    </footer>
+  );
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+function Hero() {
+  return (
+    <section style={{minHeight:'100vh',display:'flex',alignItems:'center',padding:'110px 44px 80px',position:'relative',overflow:'hidden'}}>
+      {/* Warm Mediterranean orbs */}
+      <div className="orb" style={{width:700,height:700,background:'radial-gradient(circle,rgba(210,120,80,0.09) 0%,transparent 70%)',top:'-10%',right:'-5%'}} />
+      <div className="orb" style={{width:500,height:500,background:'radial-gradient(circle,rgba(60,110,180,0.09) 0%,transparent 70%)',bottom:'0%',left:'-5%'}} />
+      <div className="orb" style={{width:360,height:360,background:'radial-gradient(circle,rgba(200,169,110,0.10) 0%,transparent 70%)',top:'30%',left:'30%'}} />
+
+      <div style={{maxWidth:1240,margin:'0 auto',width:'100%',display:'flex',alignItems:'center',gap:80,position:'relative',zIndex:2}}>
+
+        {/* Left text */}
+        <div style={{flex:'0 0 480px'}}>
+          <div className="rise d0">
+            <div className="hbadge" style={{marginBottom:28}}><span>✦</span> Internationale Werkstage 2025</div>
+          </div>
+
+          <div className="rise d1">
+            <p style={{fontFamily:'DM Sans',fontSize:14,color:'#0A1628',opacity:0.48,letterSpacing:'0.06em',textTransform:'uppercase',marginBottom:8}}>
+              Internship Report
+            </p>
+          </div>
+
+          <div className="rise d2">
+            <h1 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(68px,9vw,110px)',fontWeight:700,lineHeight:0.88,letterSpacing:'-0.04em',color:'#0A1628',marginBottom:6}}>
+              Marbella
+            </h1>
+            <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(28px,4vw,46px)',fontWeight:300,fontStyle:'italic',color:'#C8A96E',letterSpacing:'-0.02em',marginBottom:28}}>
+              Costa del Sol, Spanje
+            </h2>
+          </div>
+
+          <div className="rise d3">
+            <div className="gold-line" style={{marginBottom:24}} />
+            <p style={{fontFamily:'DM Sans',fontSize:15,fontWeight:300,color:'#0A1628',opacity:0.63,lineHeight:1.82,marginBottom:16,maxWidth:400}}>
+             Voor mijn stage koos ik bewust voor een omgeving buiten Nederland. Ik wilde een beeld krijgen van makelaardij in de praktijk, en dan ook in een markt die wat voorstelt. Marbella bood dat: een internationale omgeving, hoge vastgoedwaarden en een segment dat zich duidelijk onderscheidt van de Nederlandse markt. 
+            </p>
+            <p style={{fontFamily:'DM Sans',fontSize:15,fontWeight:300,color:'#0A1628',opacity:0.63,lineHeight:1.82,maxWidth:400}}>
+              Mijn stageplaats was MarbellaRents, een bedrijf gespecialiseerd in de verhuur van luxe vakantievilla's en appartementen aan de Costa del Sol. Mijn werkzaamheden bestonden uit het begeleiden van check-ins en check-outs en het beheren van vastgoedlistings op de website. Operationeel werk, maar het gaf me een goed beeld van hoe een verhuurbedrijf in de praktijk functioneert.
+            </p>
+          </div>
+
+          {/* Location + company chips */}
+          <div className="rise d4" style={{marginTop:32,display:'flex',gap:12,flexWrap:'wrap'}}>
+            {[
+              {icon:'📍', label:'Locatie', val:'Marbella, Spanje'},
+              {icon:'🏢', label:'Bedrijf', val:'MarbellaRents'},
+            ].map(({icon,label,val}) => (
+              <div key={label} className="glass" style={{borderRadius:12,padding:'12px 18px',display:'flex',gap:10,alignItems:'center'}}>
+                <span style={{fontSize:16}}>{icon}</span>
+                <div>
+                  <div style={{fontFamily:'DM Sans',fontSize:10,letterSpacing:'0.09em',textTransform:'uppercase',opacity:0.42}}>{label}</div>
+                  <div style={{fontFamily:'Cormorant Garamond',fontSize:15,fontWeight:600,color:'#0A1628'}}>{val}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rise d5" style={{marginTop:32}}>
+            <a href="#werkzaamheden" className="btn-navy" style={{textDecoration:'none'}}>Bekijk mijn Stage & werkervaring</a>
+          </div>
+        </div>
+
+        {/* Right — hero image in arch frame */}
+        <div style={{flex:1,position:'relative',display:'flex',justifyContent:'center',alignItems:'flex-end',minHeight:560}}>
+          {/* Arch container */}
+          <div style={{position:'relative',width:420,height:560}}>
+            {/* Warm blob bg */}
+            <div style={{position:'absolute',bottom:0,left:'50%',transform:'translateX(-50%)',width:390,height:520,background:'linear-gradient(168deg,#F0DCC8 0%,#DEC5A0 48%,#C8A975 100%)',borderRadius:'52% 52% 0 0 / 60% 60% 0 0',zIndex:1}} />
+            {/* Shadow */}
+            <div style={{position:'absolute',bottom:-8,left:'50%',transform:'translateX(-50%)',width:360,height:60,background:'radial-gradient(ellipse,rgba(10,22,40,0.16) 0%,transparent 70%)',zIndex:0}} />
+            {/* Photo arch */}
+            <div style={{position:'absolute',bottom:0,left:'50%',transform:'translateX(-50%)',width:330,height:480,borderRadius:'50% 50% 0 0 / 54% 54% 0 0',overflow:'hidden',zIndex:2}}>
+              <img src="Brand_Assets/palmboom2.png" alt="Marbella stage" style={{width:'200%',height:'93%',objectFit:'cover',objectPosition:'center 20%',transform:'scale(2.5)',transformOrigin:'center 40%'}} />
+            </div>
+            {/* Floating decorative pill */}
+            <div className="glass-pill bob1" style={{position:'absolute',top:52,right:-30,zIndex:10,borderRadius:100,padding:'10px 16px',display:'flex',gap:7,alignItems:'center',whiteSpace:'nowrap'}}>
+              <span style={{width:6,height:6,borderRadius:'50%',background:'#C8A96E',flexShrink:0}} />
+              <span style={{fontFamily:'DM Sans',fontSize:12,fontWeight:500,color:'#0A1628'}}>Luxury Real Estate</span>
+            </div>
+            <div className="glass-pill bob2" style={{position:'absolute',bottom:130,left:-28,zIndex:10,borderRadius:100,padding:'10px 16px',display:'flex',gap:7,alignItems:'center',whiteSpace:'nowrap'}}>
+              <span style={{width:6,height:6,borderRadius:'50%',background:'#C8A96E',flexShrink:0}} />
+              <span style={{fontFamily:'DM Sans',fontSize:12,fontWeight:500,color:'#0A1628'}}>Costa del Sol</span>
+            </div>
+            {/* Gold dot */}
+            <div style={{position:'absolute',top:18,left:28,width:11,height:11,borderRadius:'50%',zIndex:10,background:'rgba(200,169,110,0.7)',boxShadow:'0 0 0 5px rgba(200,169,110,0.14)',animation:'bob 5s ease-in-out infinite'}} />
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div style={{position:'absolute',bottom:38,left:'50%',transform:'translateX(-50%)',display:'flex',flexDirection:'column',alignItems:'center',gap:8,opacity:0.38,zIndex:2}}>
+        <span style={{fontFamily:'DM Sans',fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase'}}>Scroll</span>
+        <div style={{width:1,height:44,background:'#0A1628',transformOrigin:'top'}} className="scroll-line" />
+      </div>
+    </section>
+  );
+}
+
+/* ── Chapter card ─────────────────────────────────────────── */
+function ChapterCard({ num, title, subtitle, videoId, body, bullets, delay }) {
+  const [ref, vis] = useReveal();
+  return (
+    <div ref={ref} className="chapter-card glass-warm" style={{
+      opacity: vis ? 1 : 0,
+      transform: vis ? 'translateY(0)' : 'translateY(36px)',
+      transition:`opacity 0.8s cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 0.8s cubic-bezier(0.22,1,0.36,1) ${delay}ms`
+    }}>
+      {/* Video area */}
+      <div style={{position:'relative',paddingTop:'56.25%',overflow:'hidden',background:'#0A1628'}}>
+        {videoId
+          ? <iframe style={{position:'absolute',inset:0,width:'100%',height:'100%',border:'none'}} src={`https://www.youtube.com/embed/${videoId}`} allowFullScreen />
+          : <div style={{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:14,background:'linear-gradient(135deg,#1B3A5C 0%,#0A1628 100%)'}}>
+              <div style={{width:64,height:64,borderRadius:'50%',background:'rgba(200,169,110,0.15)',border:'2px solid rgba(200,169,110,0.4)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#C8A96E"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <span style={{fontFamily:'DM Sans',fontSize:12,color:'rgba(255,255,255,0.45)',letterSpacing:'0.08em',textTransform:'uppercase'}}>YouTube video — wordt later toegevoegd</span>
+            </div>
+        }
+        {/* Number overlay */}
+        <div style={{position:'absolute',bottom:16,left:24,fontFamily:'Cormorant Garamond',fontSize:72,fontWeight:700,color:'rgba(200,169,110,0.9)',lineHeight:1,letterSpacing:'-0.04em',textShadow:'0 2px 20px rgba(10,22,40,0.3)',pointerEvents:'none'}}>
+          {num}
+        </div>
+      </div>
+      {/* Body */}
+      <div style={{padding:'32px 36px'}}>
+        <div style={{fontFamily:'DM Sans',fontSize:10,color:'#C8A96E',fontWeight:500,letterSpacing:'0.1em',textTransform:'uppercase',marginBottom:8}}>{subtitle}</div>
+        <h3 style={{fontFamily:'Cormorant Garamond',fontSize:30,fontWeight:600,color:'#0A1628',lineHeight:1.15,marginBottom:18}}>{title}</h3>
+        <div style={{width:'100%',height:1,background:'linear-gradient(90deg,rgba(200,169,110,0.3),transparent)',marginBottom:20}} />
+        <p style={{fontFamily:'DM Sans',fontSize:14,fontWeight:300,color:'#0A1628',opacity:0.63,lineHeight:1.82,marginBottom: bullets ? 20 : 0}}>{body}</p>
+        {bullets && (
+          <ul style={{listStyle:'none',display:'flex',flexDirection:'column',gap:8}}>
+            {bullets.map((b,i) => (
+              <li key={i} style={{display:'flex',gap:10,alignItems:'flex-start',fontFamily:'DM Sans',fontSize:13,fontWeight:300,color:'#0A1628',opacity:0.65,lineHeight:1.6}}>
+                <span style={{width:5,height:5,borderRadius:'50%',background:'#C8A96E',flexShrink:0,marginTop:7}} />{b}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ── Stage section ───────────────────────────────────────── */
+function StageSection() {
+  const [hRef, hVis] = useReveal();
+  const chapters = [
+    {
+      num:'01', title:'Aankomst & Oriëntatie', subtitle:'Eerste weken · Context',
+      videoId: '5AnrtEvvyTI',
+      body:'In september 2025 vertrok ik naar Marbella voor een stage bij MarbellaRents, een verhuurbedrijf in luxe vakantievilla s aan de Costa del Sol. Ik ging er bewust naartoe met een open vraag: wil ik iets in de makelaardij? Die eerste weken draaiden meer om aankomen dan om het werk zelf. Alleen wonen in een ander land is een ander verhaal dan je van tevoren voorstelt.',
+      bullets: null
+    },
+    {
+      num:'02', title:'Dagelijkse Werkzaamheden', subtitle:'Taken & Verantwoordelijkheden',
+      videoId: 'i8BN-t7yCiE',
+      body:'Een overzicht van de werkzaamheden tijdens de stage. Wat deed ik dagelijks, welke projecten waren er en hoe zag een gemiddelde werkdag eruit?',
+      bullets:[
+        'Check-ins en check-outs begeleiden van gasten in de verhuurvillas en appartementen',
+        'Vastgoedlistings beheren en bijwerken op de website van MarbellaRents',
+        'Communiceren met gasten over vragen, aankomst en bijzonderheden rondom hun verblijf',
+        'Kennismaken met de operationele kant van een luxe vastgoedverhuurbedrijf aan de Costa del Sol',
+        
+      ]
+    },
+    {
+      num:'03', title:'Leerpunten & Wat neem ik mee', subtitle:'Reflectie · Groei',
+      videoId: 'NBrt3ToMMOY',
+      body:'Makelaardij is niks voor mij. Dat is de eerlijke conclusie, en ik ben blij dat ik daar achter gekomen ben. Voor mijn loopbaan betekent dat ik mijn focus volledig leg op vastgoedinvestering en transformatie, en niet op bemiddeling. Verder heb ik geleerd dat connecties in vastgoed doorslaggevend zijn. Niet je diploma, maar wie je kent. Dat neem ik mee door vanaf nu bewust te netwerken binnen de vastgoedwereld. Tot slot heeft de werksituatie me geleerd dat de cultuur en de mensen binnen een bedrijf minstens zo belangrijk zijn als de functie zelf. Dat is iets waar ik bij elke volgende stap in mijn loopbaan op ga letten.',
+      bullets: null
+    }
+  ];
+
+  return (
+    <section id="werkzaamheden" style={{padding:'120px 44px',background:'linear-gradient(180deg,#F5F4F0 0%,#EEEEE8 100%)',position:'relative',overflow:'hidden'}}>
+      <div className="orb" style={{width:600,height:600,background:'radial-gradient(circle,rgba(210,120,80,0.07) 0%,transparent 70%)',top:'-5%',right:'-8%'}} />
+
+      <div style={{maxWidth:900,margin:'0 auto',position:'relative',zIndex:2}}>
+        {/* Header */}
+        <div ref={hRef} style={{marginBottom:64,opacity:hVis?1:0,transform:hVis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Mijn stage in detail</span></div>
+          <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(42px,5.5vw,64px)',fontWeight:700,lineHeight:1.02,letterSpacing:'-0.032em',color:'#0A1628'}}>
+            De Stage<br /><span style={{fontStyle:'italic',fontWeight:300}}>in drie hoofdstukken</span>
+          </h2>
+        </div>
+
+        <div style={{display:'flex',flexDirection:'column',gap:28}}>
+          {chapters.map((c,i) => <ChapterCard key={i} {...c} delay={i*80} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Skills ──────────────────────────────────────────────── */
+function Skills() {
+  const [hRef, hVis] = useReveal();
+  const skills = [
+    {icon:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>, title:'Verhuurplanning & Bezettingsgraad', body:'Inzicht in hoe je een verhuurkalender beheert en de bezettingsgraad van een vastgoedportfolio optimaliseert.'},
+    {icon:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="1.6"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>, title:'Marktanalyse', body:'Als eindopdracht voor mijn stage een overzicht gemaakt van wat het verschil is tussen een goed en slecht lopend huis in Marbella & Estepona'},
+    {icon:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>, title:'Internationaal Klantcontact', body:'Communiceren met internationale huurders & Huiseigenaren in een meertalige, professionele omgeving.'},
+  ];
+
+  const stats = [
+    {val:'4', unit:'Maanden', label:'Stage duur'},
+    {val:'ES', unit:'Spanje', label:'land'},
+    {val:'Luxury', unit:'Segment', label:'Markt focus'},
+  ];
+
+  return (
+    <section style={{padding:'120px 44px',background:'#EFF0EB',position:'relative',overflow:'hidden'}}>
+      <div className="orb" style={{width:520,height:520,background:'radial-gradient(circle,rgba(60,110,180,0.09) 0%,transparent 70%)',bottom:'-5%',left:'-5%'}} />
+
+      <div style={{maxWidth:1240,margin:'0 auto',position:'relative',zIndex:2}}>
+        <div ref={hRef} style={{marginBottom:64,opacity:hVis?1:0,transform:hVis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Opgedane kennis</span></div>
+          <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(38px,5vw,58px)',fontWeight:700,lineHeight:1.05,letterSpacing:'-0.03em',color:'#0A1628'}}>
+            Vaardigheden &<br /><span style={{fontStyle:'italic',fontWeight:300}}>Leeruitkomsten</span>
+          </h2>
+        </div>
+
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:40,alignItems:'stretch'}}>
+          {/* Left: skill cards */}
+          <div style={{display:'flex',flexDirection:'column',gap:20}}>
+            {skills.map((s,i) => {
+              const [ref,vis] = useReveal();
+              return (
+                <div key={i} ref={ref} className="glass exp-card" style={{
+                  borderRadius:18,padding:'24px 26px',display:'flex',gap:18,alignItems:'flex-start',
+                  opacity:vis?1:0,transform:vis?'translateX(0)':'translateX(-28px)',
+                  transition:`opacity 0.75s cubic-bezier(0.22,1,0.36,1) ${i*120}ms,transform 0.75s cubic-bezier(0.22,1,0.36,1) ${i*120}ms`
+                }}>
+                  <div style={{width:44,height:44,borderRadius:12,flexShrink:0,background:'linear-gradient(135deg,rgba(200,169,110,0.14),rgba(200,169,110,0.04))',border:'1px solid rgba(200,169,110,0.26)',display:'flex',alignItems:'center',justifyContent:'center'}}>{s.icon}</div>
+                  <div>
+                    <h4 style={{fontFamily:'Cormorant Garamond',fontSize:21,fontWeight:600,color:'#0A1628',marginBottom:7,lineHeight:1.2}}>{s.title}</h4>
+                    <p style={{fontFamily:'DM Sans',fontSize:13,fontWeight:300,color:'#0A1628',opacity:0.6,lineHeight:1.72}}>{s.body}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right: stats */}
+          <div style={{display:'flex',flexDirection:'column',gap:14}}>
+            {stats.map((s,i) => {
+              const [ref,vis] = useReveal();
+              return (
+                  <div key={i} ref={ref} className="glass stat-chip" style={{
+                    flex:1, flexDirection:'row',justifyContent:'space-between',alignItems:'center',
+                    opacity:vis?1:0,transform:vis?'translateX(0)':'translateX(28px)',
+                    transition:`opacity 0.75s cubic-bezier(0.22,1,0.36,1) ${i*100}ms,transform 0.75s cubic-bezier(0.22,1,0.36,1) ${i*100}ms`
+                  }}>
+                    <span style={{fontFamily:'DM Sans',fontSize:11,color:'#0A1628',opacity:0.42,minWidth:80}}>{s.label}</span>
+                    <div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:2}}>
+                      <span style={{fontFamily:'Cormorant Garamond',fontSize:26,fontWeight:700,color:'#0A1628',lineHeight:1}}>{s.val}</span>
+                      <span style={{fontFamily:'DM Sans',fontSize:11,color:'#C8A96E',fontWeight:500,letterSpacing:'0.06em',textTransform:'uppercase'}}>{s.unit}</span>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Closing CTA ─────────────────────────────────────────── */
+function ClosingCTA() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{padding:'100px 44px',background:'#0A1628',position:'relative',overflow:'hidden'}}>
+      <div className="orb" style={{width:480,height:480,background:'radial-gradient(circle,rgba(200,169,110,0.09) 0%,transparent 70%)',top:'-20%',right:'5%'}} />
+      <div ref={ref} style={{maxWidth:700,margin:'0 auto',textAlign:'center',position:'relative',zIndex:2,opacity:vis?1:0,transform:vis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+        <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(42px,6vw,70px)',fontWeight:700,lineHeight:0.98,letterSpacing:'-0.035em',color:'white',marginBottom:20}}>
+          Meer<br /><span style={{fontStyle:'italic',fontWeight:300,color:'#C8A96E'}}>ontdekken?</span>
+        </h2>
+        <p style={{fontFamily:'DM Sans',fontSize:15,fontWeight:300,color:'rgba(255,255,255,0.55)',lineHeight:1.78,marginBottom:44}}>
+          Bekijk ook persoonlijke profilering.
+        </p>
+        <div style={{display:'flex',gap:14,justifyContent:'center',flexWrap:'wrap'}}>
+          <a href="honours-traject.html" className="btn-gold-ghost">Persoonlijke Profilering</a>
+          <a href="contact.html" className="btn-gold-ghost">Contact</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (<><Nav /><Hero /><StageSection /><Skills /><ClosingCTA /><Footer /></>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

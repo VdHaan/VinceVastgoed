@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Honours Traject — VinceVastgoed</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background-color:#F5F4F0;font-family:'DM Sans',sans-serif;color:#0A1628;overflow-x:hidden}
+    body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+    .glass{background:rgba(255,255,255,0.70);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.88);box-shadow:0 4px 24px rgba(10,22,40,0.07),0 1px 4px rgba(10,22,40,0.04),inset 0 1px 0 rgba(255,255,255,0.95)}
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+
+    @keyframes riseUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+    .rise{animation:riseUp 0.75s cubic-bezier(0.22,1,0.36,1) both}
+    .d0{animation-delay:0ms}.d1{animation-delay:120ms}.d2{animation-delay:240ms}.d3{animation-delay:360ms}.d4{animation-delay:480ms}
+    .scroll-line{animation:scrollLine 2.2s ease-in-out infinite}
+
+    .nav-wrap{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(245,244,240,0.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(10,22,40,0.07);transition:box-shadow 0.3s ease}
+    .nav-wrap.scrolled{box-shadow:0 2px 28px rgba(10,22,40,0.09)}
+    .nav-inner{max-width:1240px;margin:0 auto;padding:0 44px;height:70px;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#0A1628;letter-spacing:-0.01em;text-decoration:none}
+    .nav-links{display:flex;gap:38px;align-items:center}
+    .nav-link{position:relative;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;color:#0A1628;text-decoration:none;opacity:0.62;transition:opacity 0.2s ease}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#C8A96E;transition:width 0.25s ease}
+    .nav-link:hover{opacity:1}.nav-link:hover::after{width:100%}
+    .nav-link:focus-visible{outline:2px solid #C8A96E;outline-offset:4px;border-radius:2px}
+
+    .btn-navy{background:#0A1628;color:white;border:none;padding:12px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:0.025em;cursor:pointer;box-shadow:0 4px 20px rgba(10,22,40,0.28);transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease;text-decoration:none;display:inline-flex;align-items:center}
+    .btn-navy:hover{background:#1B3A5C;transform:translateY(-2px);box-shadow:0 8px 32px rgba(10,22,40,0.38)}
+    .btn-ghost{background:transparent;color:#0A1628;border:1px solid rgba(10,22,40,0.20);padding:11px 24px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:400;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:border-color 0.2s ease,background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1)}
+    .btn-ghost:hover{border-color:#C8A96E;background:rgba(200,169,110,0.07);transform:translateY(-2px)}
+
+    .hbadge{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,rgba(200,169,110,0.16),rgba(200,169,110,0.07));border:1px solid rgba(200,169,110,0.38);border-radius:100px;padding:6px 15px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:#8B6811;letter-spacing:0.07em;text-transform:uppercase}
+    .section-label{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .section-label-bar{width:3px;height:28px;background:linear-gradient(to bottom,#C8A96E,rgba(200,169,110,0.15));border-radius:2px;flex-shrink:0}
+    .section-label-text{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#C8A96E}
+
+    .gallery-card{border-radius:20px;overflow:hidden;background:rgba(255,255,255,0.72);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.90);box-shadow:0 4px 24px rgba(10,22,40,0.07),0 1px 4px rgba(10,22,40,0.04),inset 0 1px 0 rgba(255,255,255,0.95);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s ease}
+    .gallery-card:hover{transform:translateY(-8px);box-shadow:0 32px 72px rgba(10,22,40,0.13),0 8px 24px rgba(10,22,40,0.07),inset 0 1px 0 rgba(255,255,255,0.95)}
+
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#F5F4F0}
+    ::-webkit-scrollbar-thumb{background:#C4D4E3;border-radius:10px}
+
+    /* ── Roadmap ── */
+    .rm-track{position:relative;display:flex;flex-direction:column;align-items:center;gap:0}
+    .rm-line{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:2px;background:linear-gradient(to bottom,rgba(200,169,110,0.15),#C8A96E 20%,#C8A96E 80%,rgba(200,169,110,0.15));z-index:0}
+    .rm-step{position:relative;z-index:1;display:flex;align-items:flex-start;width:100%;margin:0;padding:36px 0}
+    .rm-step:nth-child(odd) .rm-content{margin-right:calc(50% + 36px);text-align:right}
+    .rm-step:nth-child(even) .rm-content{margin-left:calc(50% + 36px);text-align:left}
+    .rm-dot-wrap{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0}
+    .rm-dot{width:18px;height:18px;border-radius:50%;background:#F5F4F0;border:2.5px solid #C8A96E;cursor:pointer;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease,background 0.2s ease;flex-shrink:0}
+    .rm-dot:hover{transform:scale(1.55);background:#C8A96E;box-shadow:0 0 0 6px rgba(200,169,110,0.20)}
+    .rm-tooltip{position:absolute;top:28px;left:50%;transform:translateX(-50%);background:#0A1628;color:white;border-radius:14px;padding:16px 20px;width:260px;pointer-events:none;opacity:0;transition:opacity 0.22s ease,transform 0.22s cubic-bezier(0.22,1,0.36,1);transform:translateX(-50%) translateY(4px);box-shadow:0 8px 32px rgba(10,22,40,0.22);z-index:10}
+    .rm-dot-wrap:hover .rm-tooltip{opacity:1;transform:translateX(-50%) translateY(0)}
+    .rm-tooltip p{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;line-height:1.65;color:rgba(255,255,255,0.75)}
+    .rm-label-v{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#0A1628;letter-spacing:-0.02em;line-height:1}
+    .rm-label-sub{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:#0A1628;opacity:0.58;margin-top:5px;line-height:1.5}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const PAGES = [
+  ['Home',         'index.html'],
+  ['Werkervaring', 'stage-werkervaring.html'],
+  ['Profilering',  'honours-traject.html'],
+  ['Contact',      'contact.html'],
+];
+
+function useReveal(threshold = 0.10) {
+  const ref = useRef(null);
+  const [vis, setVis] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVis(true); io.disconnect(); }
+    }, { threshold });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return [ref, vis];
+}
+
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const h = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', h, { passive: true });
+    return () => window.removeEventListener('scroll', h);
+  }, []);
+  return (
+    <nav className={`nav-wrap${scrolled ? ' scrolled' : ''}`}>
+      <div className="nav-inner">
+        <a href="index.html" className="nav-logo">Vince<span style={{color:'#C8A96E'}}>.</span></a>
+        <div className="nav-links">
+          {PAGES.map(([label, href]) => (
+            <a key={href} href={href} className="nav-link">{label}</a>
+          ))}
+        </div>
+        <a href="contact.html" className="btn-navy">Neem contact op</a>
+      </div>
+    </nav>
+  );
+}
+
+function Footer() {
+  return (
+    <footer style={{padding:'28px 44px',background:'#0A1628',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+      <span style={{fontFamily:'Cormorant Garamond',fontSize:19,fontWeight:600,color:'rgba(255,255,255,0.9)'}}>Vince<span style={{color:'#C8A96E'}}>.</span></span>
+      <span style={{fontFamily:'DM Sans',fontSize:12,color:'rgba(255,255,255,0.32)'}}>© 2024 VinceVastgoed — Hogeschool Rotterdam</span>
+      <span style={{fontFamily:'DM Sans',fontSize:12,color:'rgba(255,255,255,0.32)',letterSpacing:'0.05em'}}>Vastgoedkunde · Honours Traject</span>
+    </footer>
+  );
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+function Hero() {
+  return (
+    <section style={{minHeight:'85vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'120px 44px 80px',position:'relative',overflow:'hidden',textAlign:'center'}}>
+      <div className="orb" style={{width:600,height:600,background:'radial-gradient(circle,rgba(200,169,110,0.10) 0%,transparent 70%)',top:'-10%',left:'50%',transform:'translateX(-50%)'}} />
+      <div className="orb" style={{width:400,height:400,background:'radial-gradient(circle,rgba(138,174,200,0.12) 0%,transparent 70%)',bottom:'0%',right:'5%'}} />
+
+      <div style={{maxWidth:760,position:'relative',zIndex:2}}>
+        <div className="rise d0" style={{marginBottom:24}}>
+          <div className="hbadge"><span>◈</span> Hogeschool Rotterdam</div>
+        </div>
+        <div className="rise d1">
+          <h1 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(64px,9vw,108px)',fontWeight:700,lineHeight:0.88,letterSpacing:'-0.04em',color:'#0A1628',marginBottom:4}}>
+            Mijn Honours
+          </h1>
+          <h1 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(56px,8vw,96px)',fontWeight:300,fontStyle:'italic',lineHeight:0.92,letterSpacing:'-0.035em',color:'#0A1628',marginBottom:30}}>
+            Traject
+          </h1>
+        </div>
+        <div className="rise d2" style={{display:'flex',justifyContent:'center',marginBottom:28}}>
+          <div style={{width:48,height:2,background:'linear-gradient(90deg,rgba(200,169,110,0.2),#C8A96E,rgba(200,169,110,0.2))',borderRadius:1}} />
+        </div>
+        <div className="rise d3">
+          <p style={{fontFamily:'DM Sans',fontSize:16,fontWeight:300,color:'#0A1628',opacity:0.60,lineHeight:1.82}}>
+            Een overzicht van mijn Honours ervaringen, projecten en de lessen die ik meeneem als vastgoedprofessional in ontwikkeling.
+          </p>
+        </div>
+      </div>
+
+      <div style={{position:'absolute',bottom:38,left:'50%',transform:'translateX(-50%)',display:'flex',flexDirection:'column',alignItems:'center',gap:8,opacity:0.38,zIndex:2}}>
+        <span style={{fontFamily:'DM Sans',fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase'}}>Ervaringen</span>
+        <div style={{width:1,height:44,background:'#0A1628',transformOrigin:'top'}} className="scroll-line" />
+      </div>
+    </section>
+  );
+}
+
+/* ── Roadmap ─────────────────────────────────────────────── */
+function Roadmap() {
+  const [hRef, hVis] = useReveal();
+
+  const steps = [
+    { v:'V1', label:'Onderzoeken',                        tooltip:'Tekst volgt later — hover placeholder voor V1.' },
+    { v:'V2', label:'Ontwikkelen en plannen van vastgoed', tooltip:null },
+    { v:'V3', label:'Management van vastgoed',             tooltip:null },
+    { v:'V4', label:'Bemiddelen en taxeren',               tooltip:null },
+    { v:'V5', label:'Vastgoedbeleggen en financiering',    tooltip:null },
+    { v:'V6', label:'Professioneel handelen',              tooltip:null },
+  ];
+
+  return (
+    <section style={{padding:'100px 44px 120px',background:'#F5F4F0',position:'relative',overflow:'hidden'}}>
+      <div className="orb" style={{width:500,height:500,background:'radial-gradient(circle,rgba(200,169,110,0.07) 0%,transparent 70%)',top:'10%',right:'-8%'}} />
+
+      <div style={{maxWidth:800,margin:'0 auto',position:'relative',zIndex:2}}>
+        <div ref={hRef} style={{marginBottom:72,textAlign:'center',opacity:hVis?1:0,transform:hVis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+          <div className="section-label" style={{justifyContent:'center'}}><div className="section-label-bar" /><span className="section-label-text">Leerroute</span></div>
+          <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(40px,5.5vw,62px)',fontWeight:700,lineHeight:1.02,letterSpacing:'-0.032em',color:'#0A1628'}}>
+            Mijn vastgoed<br /><span style={{fontStyle:'italic',fontWeight:300}}>roadmap</span>
+          </h2>
+          <p style={{fontFamily:'DM Sans',fontSize:14,fontWeight:300,color:'#0A1628',opacity:0.52,lineHeight:1.78,maxWidth:480,margin:'18px auto 0'}}>
+            Zes thema's die mijn ontwikkeling als vastgoedprofessional vormgeven. Hover op een punt voor meer.
+          </p>
+        </div>
+
+        <div className="rm-track">
+          <div className="rm-line" />
+          {steps.map((s, i) => {
+            const [ref, vis] = useReveal();
+            return (
+              <div key={i} ref={ref} className="rm-step" style={{
+                opacity:vis?1:0,
+                transition:`opacity 0.7s cubic-bezier(0.22,1,0.36,1) ${i*100}ms`
+              }}>
+                <div className="rm-content">
+                  <div className="rm-label-v">{s.v}</div>
+                  <div className="rm-label-sub">{s.label}</div>
+                </div>
+                <div className="rm-dot-wrap">
+                  <div className="rm-dot" />
+                  {s.tooltip && (
+                    <div className="rm-tooltip">
+                      <p>{s.tooltip}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function VideoSection() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{padding:'80px 44px',background:'#F5F4F0',position:'relative',overflow:'hidden'}}>
+      <div className="orb" style={{width:480,height:480,background:'radial-gradient(circle,rgba(200,169,110,0.07) 0%,transparent 70%)',top:'0%',left:'-6%'}} />
+      <div ref={ref} style={{maxWidth:860,margin:'0 auto',position:'relative',zIndex:2,opacity:vis?1:0,transform:vis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+        <div style={{borderRadius:20,overflow:'hidden',boxShadow:'0 12px 48px rgba(10,22,40,0.14),0 4px 16px rgba(10,22,40,0.07)',aspectRatio:'16/9',position:'relative'}}>
+          <iframe
+            src="https://www.youtube.com/embed/5AnrtEvvyTI"
+            title="Video 1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            style={{position:'absolute',inset:0,width:'100%',height:'100%',border:'none'}}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (<><Nav /><Hero /><VideoSection /><Roadmap /><Footer /></>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
