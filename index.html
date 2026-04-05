@@ -346,6 +346,59 @@
       100% { transform: scaleY(0); transform-origin: bottom; }
     }
     .scroll-line { animation: scrollLine 2.2s ease-in-out infinite; }
+
+    /* ── Hamburger ───────────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; gap: 5px;
+      background: none; border: none; padding: 6px; cursor: pointer;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: #0A1628; border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .mobile-menu {
+      position: fixed; top: 70px; left: 0; right: 0; bottom: 0;
+      background: rgba(245,244,240,0.97);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      z-index: 198;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 28px;
+    }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 500;
+      color: #0A1628; text-decoration: none;
+      opacity: 0.82; letter-spacing: -0.01em;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .mobile-menu a:hover { opacity: 1; color: #C8A96E; }
+
+    /* ── Mobile responsive ───────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-inner { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-cta-btn { display: none; }
+      .nav-hamburger { display: flex; }
+
+      #hero { padding: 96px 20px 64px !important; }
+      .hero-inner {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 36px !important;
+      }
+      .hero-text { max-width: 100% !important; }
+      .hero-text .gold-line { margin-left: auto; margin-right: auto; }
+      .hero-text-btns { justify-content: center !important; }
+      .hero-text-social { justify-content: center !important; }
+      .hero-photo-wrap { width: 280px !important; height: 360px !important; }
+      .hero-chips { display: none !important; }
+      .hero-scroll-indicator { display: none !important; }
+      .hero-photo-tag { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -377,6 +430,7 @@ function useReveal(threshold = 0.14) {
 /* ─ Nav ──────────────────────────────────────────────────── */
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 30);
     window.addEventListener('scroll', h, { passive: true });
@@ -384,21 +438,38 @@ function Nav() {
   }, []);
 
   return (
-    <nav className={`nav-wrap${scrolled ? ' scrolled' : ''}`}>
-      <div className="nav-inner">
-        <a href="index.html" className="nav-logo" style={{ textDecoration:'none' }}>
-          Vince<span style={{ color: '#C8A96E' }}>.</span>
-        </a>
-        <div className="nav-links">
+    <>
+      <nav className={`nav-wrap${scrolled ? ' scrolled' : ''}`}>
+        <div className="nav-inner">
+          <a href="index.html" className="nav-logo" style={{ textDecoration:'none' }}>
+            Vince<span style={{ color: '#C8A96E' }}>.</span>
+          </a>
+          <div className="nav-links">
+            {PAGES.map(([label, href]) => (
+              <a key={href} href={href} className="nav-link"
+                style={href === 'index.html' ? { opacity:1, borderBottom:'1.5px solid #C8A96E', paddingBottom:2 } : {}}
+              >{label}</a>
+            ))}
+          </div>
+          <a href="contact.html" className="btn-navy nav-cta-btn" style={{ textDecoration:'none' }}>Neem contact op</a>
+          <button className="nav-hamburger" onClick={() => setOpen(o => !o)} aria-label="Menu openen">
+            <span style={{ transform: open ? 'rotate(45deg) translate(5px, 5px)' : 'none' }} />
+            <span style={{ opacity: open ? 0 : 1 }} />
+            <span style={{ transform: open ? 'rotate(-45deg) translate(5px, -5px)' : 'none' }} />
+          </button>
+        </div>
+      </nav>
+      {open && (
+        <div className="mobile-menu" onClick={() => setOpen(false)}>
           {PAGES.map(([label, href]) => (
-            <a key={href} href={href} className="nav-link"
-              style={href === 'index.html' ? { opacity:1, borderBottom:'1.5px solid #C8A96E', paddingBottom:2 } : {}}
+            <a key={href} href={href}
+              style={href === 'index.html' ? { color:'#C8A96E', opacity:1 } : {}}
             >{label}</a>
           ))}
+          <a href="contact.html" className="btn-navy" style={{ textDecoration:'none', marginTop:8 }}>Neem contact op</a>
         </div>
-        <a href="contact.html" className="btn-navy" style={{ textDecoration:'none' }}>Neem contact op</a>
-      </div>
-    </nav>
+      )}
+    </>
   );
 }
 
@@ -425,7 +496,7 @@ function Tag({ label, href, cls = '', style = {} }) {
 /* ─ Hero photo ───────────────────────────────────────────── */
 function HeroPhoto() {
   return (
-    <div style={{ position:'relative', width:420, height:530, flexShrink:0 }}>
+    <div className="hero-photo-wrap" style={{ position:'relative', width:420, height:530, flexShrink:0 }}>
 
       {/* Blob bg */}
       <div style={{
@@ -462,11 +533,11 @@ function HeroPhoto() {
       </div>
 
       {/* Floating tags */}
-      <Tag label="Stage & Werkervaring" href="stage-werkervaring.html" cls="bob1"
+      <Tag label="Stage & Werkervaring" href="stage-werkervaring.html" cls="bob1 hero-photo-tag"
            style={{ top:64, left:-18, zIndex:10 }} />
-      <Tag label="Honours Traject"      href="honours-traject.html"    cls="bob2"
+      <Tag label="Honours Traject"      href="honours-traject.html"    cls="bob2 hero-photo-tag"
            style={{ top:178, right:-14, zIndex:10 }} />
-      <Tag label="Contact"              href="contact.html"             cls="bob3"
+      <Tag label="Contact"              href="contact.html"             cls="bob3 hero-photo-tag"
            style={{ bottom:112, right:-32, zIndex:10 }} />
 
       {/* Decorative orbs */}
@@ -512,10 +583,10 @@ function Hero() {
       <div className="orb" style={{ width:560, height:560, background:'radial-gradient(circle, rgba(200,169,110,0.11) 0%, transparent 70%)', top:'8%', right:'4%' }} />
       <div className="orb" style={{ width:420, height:420, background:'radial-gradient(circle, rgba(138,174,200,0.14) 0%, transparent 70%)', bottom:'12%', left:'-2%' }} />
 
-      <div style={{ maxWidth:1240, margin:'0 auto', width:'100%', display:'flex', alignItems:'center', justifyContent:'space-between', gap:64, position:'relative', zIndex:2 }}>
+      <div className="hero-inner" style={{ maxWidth:1240, margin:'0 auto', width:'100%', display:'flex', alignItems:'center', justifyContent:'space-between', gap:64, position:'relative', zIndex:2 }}>
 
         {/* ── Left text ── */}
-        <div style={{ flex:1, maxWidth:440 }}>
+        <div className="hero-text" style={{ flex:1, maxWidth:440 }}>
           <div className="rise d0">
             <div className="hbadge" style={{ marginBottom:28 }}>
               <span>◈</span> Honours Student
@@ -551,13 +622,13 @@ function Hero() {
             </p>
           </div>
 
-          <div className="rise d4" style={{ marginTop:36, display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>
+          <div className="rise d4 hero-text-btns" style={{ marginTop:36, display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>
             <a href="contact.html" className="btn-navy" style={{ textDecoration:'none' }}>Neem contact op</a>
             <a href="stage-werkervaring.html" className="btn-ghost" style={{ textDecoration:'none' }}>Bekijk werkervaring</a>
           </div>
 
           {/* Social row */}
-          <div className="rise d5" style={{ marginTop:48, display:'flex', alignItems:'center', gap:14 }}>
+          <div className="rise d5 hero-text-social" style={{ marginTop:48, display:'flex', alignItems:'center', gap:14 }}>
             <span style={{ fontFamily:'DM Sans', fontSize:11, opacity:0.38, letterSpacing:'0.09em', textTransform:'uppercase' }}>Verbinden via</span>
             <div style={{ width:22, height:1, background:'rgba(10,22,40,0.2)' }} />
             <a href="https://www.linkedin.com/in/vince-de-haan" target="_blank" rel="noopener" style={{
@@ -579,7 +650,7 @@ function Hero() {
         <div className="pop d3"><HeroPhoto /></div>
 
         {/* ── Right chips ── */}
-        <div style={{ flex:1, maxWidth:210, display:'flex', flexDirection:'column', gap:14 }}>
+        <div className="hero-chips" style={{ flex:1, maxWidth:210, display:'flex', flexDirection:'column', gap:14 }}>
           <div className="left d4"><Chip label="Opleiding" value="Vastgoedkunde" sub="Hogeschool Rotterdam" /></div>
           <div className="left d5"><Chip label="Programma" value="Honours Traject" sub="Extra-curriculair" /></div>
           <div className="left d6"><Chip label="Focus" value="Vastgoed ontwikkeling" sub="Herontwikkeling & Renovatie" /></div>
@@ -587,7 +658,7 @@ function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div style={{
+      <div className="hero-scroll-indicator" style={{
         position:'absolute', bottom:38, left:'50%', transform:'translateX(-50%)',
         display:'flex', flexDirection:'column', alignItems:'center', gap:8,
         opacity:0.38, zIndex:2
