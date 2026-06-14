@@ -94,6 +94,8 @@ const PAGES = [
   ['Home',         'index.html'],
   ['Werkervaring', 'stage-werkervaring.html'],
   ['Profilering',  'honours-traject.html'],
+  ['Leerplan & Minor',    'leerplan-minor.html'],
+  ['Werkveld & Toekomst', 'toekomstig-werkveld.html'],
   ['Contact',      'contact.html'],
 ];
 const CURRENT = 'honours-traject.html';
@@ -263,13 +265,13 @@ function ClosingCTA() {
       <div className="orb" style={{width:480,height:480,background:'radial-gradient(circle,rgba(138,174,200,0.12) 0%,transparent 70%)',bottom:'-20%',right:'-5%'}} />
       <div ref={ref} style={{maxWidth:700,margin:'0 auto',textAlign:'center',position:'relative',zIndex:2,opacity:vis?1:0,transform:vis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
         <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(38px,5.5vw,64px)',fontWeight:700,lineHeight:1.02,letterSpacing:'-0.032em',color:'#0A1628',marginBottom:20}}>
-          Meer over<br /><span style={{fontStyle:'italic',fontWeight:300}}>mij ontdekken?</span>
+          Benieuwd wat ik<br /><span style={{fontStyle:'italic',fontWeight:300}}>hierna ga leren?</span>
         </h2>
         <p style={{fontFamily:'DM Sans',fontSize:15,fontWeight:300,color:'#0A1628',opacity:0.58,lineHeight:1.78,marginBottom:44}}>
-          Bekijk mijn stage in Marbella.
+          Lees verder over mijn leerplannen, mijn minorkeuze en de doelen waar ik de komende jaren aan werk.
         </p>
         <div style={{display:'flex',gap:14,justifyContent:'center',flexWrap:'wrap'}}>
-          <a href="stage-werkervaring.html" className="btn-navy">Stage in Marbella</a>
+          <a href="leerplan-minor.html" className="btn-navy">Leerplannen & minorkeuze</a>
           <a href="contact.html" className="btn-ghost">Contact</a>
         </div>
       </div>

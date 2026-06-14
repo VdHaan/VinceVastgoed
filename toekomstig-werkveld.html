@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perspectief Toekomstig Werkveld — VinceVastgoed</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { navy:'#0A1628','navy-mid':'#1B3A5C', gold:'#C8A96E', cream:'#F5F4F0' },
+        fontFamily: { display:['"Cormorant Garamond"','serif'], body:['"DM Sans"','sans-serif'] }
+      }}
+    }
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background-color:#F5F4F0;font-family:'DM Sans',sans-serif;color:#0A1628;overflow-x:hidden}
+    body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+    .glass{background:rgba(255,255,255,0.70);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.88);box-shadow:0 4px 24px rgba(10,22,40,0.07),0 1px 4px rgba(10,22,40,0.04),inset 0 1px 0 rgba(255,255,255,0.95)}
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+
+    @keyframes riseUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+    .rise{animation:riseUp 0.75s cubic-bezier(0.22,1,0.36,1) both}
+    .d0{animation-delay:0ms}.d1{animation-delay:120ms}.d2{animation-delay:240ms}.d3{animation-delay:360ms}.d4{animation-delay:480ms}
+    .scroll-line{animation:scrollLine 2.2s ease-in-out infinite}
+
+    .nav-wrap{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(245,244,240,0.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(10,22,40,0.07);transition:box-shadow 0.3s ease}
+    .nav-wrap.scrolled{box-shadow:0 2px 28px rgba(10,22,40,0.09)}
+    .nav-inner{max-width:1240px;margin:0 auto;padding:0 44px;height:70px;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#0A1628;letter-spacing:-0.01em;text-decoration:none}
+    .nav-links{display:flex;gap:32px;align-items:center}
+    .nav-link{position:relative;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;color:#0A1628;text-decoration:none;opacity:0.62;transition:opacity 0.2s ease}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#C8A96E;transition:width 0.25s ease}
+    .nav-link:hover{opacity:1}.nav-link:hover::after{width:100%}
+    .nav-link:focus-visible{outline:2px solid #C8A96E;outline-offset:4px;border-radius:2px}
+
+    .btn-navy{background:#0A1628;color:white;border:none;padding:12px 28px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:0.025em;cursor:pointer;box-shadow:0 4px 20px rgba(10,22,40,0.28);transition:background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease;text-decoration:none;display:inline-flex;align-items:center}
+    .btn-navy:hover{background:#1B3A5C;transform:translateY(-2px);box-shadow:0 8px 32px rgba(10,22,40,0.38)}
+    .btn-ghost{background:transparent;color:#0A1628;border:1px solid rgba(10,22,40,0.20);padding:11px 24px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:400;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:border-color 0.2s ease,background 0.2s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1)}
+    .btn-ghost:hover{border-color:#C8A96E;background:rgba(200,169,110,0.07);transform:translateY(-2px)}
+
+    .hbadge{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,rgba(200,169,110,0.16),rgba(200,169,110,0.07));border:1px solid rgba(200,169,110,0.38);border-radius:100px;padding:6px 15px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:#8B6811;letter-spacing:0.07em;text-transform:uppercase}
+    .section-label{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .section-label-bar{width:3px;height:28px;background:linear-gradient(to bottom,#C8A96E,rgba(200,169,110,0.15));border-radius:2px;flex-shrink:0}
+    .section-label-text{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#C8A96E}
+    .gold-line{width:48px;height:2px;background:linear-gradient(90deg,#C8A96E,rgba(200,169,110,0.2));border-radius:1px}
+
+    /* Sector outlook cards */
+    .gallery-card{border-radius:20px;overflow:hidden;background:rgba(255,255,255,0.72);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.90);box-shadow:0 4px 24px rgba(10,22,40,0.07),0 1px 4px rgba(10,22,40,0.04),inset 0 1px 0 rgba(255,255,255,0.95);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s ease}
+    .gallery-card:hover{transform:translateY(-8px);box-shadow:0 32px 72px rgba(10,22,40,0.13),0 8px 24px rgba(10,22,40,0.07),inset 0 1px 0 rgba(255,255,255,0.95)}
+
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#F5F4F0}
+    ::-webkit-scrollbar-thumb{background:#C4D4E3;border-radius:10px}
+
+    /* ── Roadmap (toekomsttijdlijn) ── */
+    .rm-track{position:relative;display:flex;flex-direction:column}
+    .rm-line{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:2px;background:linear-gradient(to bottom,rgba(200,169,110,0.15),#C8A96E 20%,#C8A96E 80%,rgba(200,169,110,0.15));z-index:0}
+    .rm-step{position:relative;z-index:1;display:flex;align-items:center;padding:32px 0;min-height:110px}
+    .rm-half{flex:1;display:flex;align-items:center}
+    .rm-half-left{justify-content:flex-end;padding-right:52px}
+    .rm-half-right{justify-content:flex-start;padding-left:52px}
+    .rm-dot{width:18px;height:18px;border-radius:50%;background:#F5F4F0;border:2.5px solid #C8A96E;position:absolute;left:50%;transform:translateX(-50%);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease,background 0.2s ease}
+    .rm-dot:hover{transform:translateX(-50%) scale(1.55);background:#C8A96E;box-shadow:0 0 0 6px rgba(200,169,110,0.20)}
+    .rm-pill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#0A1628;border-radius:100px;padding:10px 26px;white-space:nowrap;box-shadow:0 4px 20px rgba(10,22,40,0.28)}
+    .rm-pill-v{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:#C8A96E;letter-spacing:-0.01em;line-height:1}
+    .rm-pill-sub{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:400;color:rgba(255,255,255,0.55);letter-spacing:0.06em;text-transform:uppercase;margin-top:3px}
+    .rm-card{background:rgba(255,255,255,0.72);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.90);box-shadow:0 4px 24px rgba(10,22,40,0.07),inset 0 1px 0 rgba(255,255,255,0.95);border-radius:18px;padding:24px 28px;max-width:320px;width:100%}
+    .rm-card-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#0A1628;line-height:1.2;margin-bottom:8px;letter-spacing:-0.02em}
+    .rm-card-rule{width:32px;height:1.5px;background:linear-gradient(90deg,#C8A96E,rgba(200,169,110,0.2));border-radius:1px;margin-bottom:10px}
+    .rm-card-desc{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:#0A1628;opacity:0.58;line-height:1.72}
+    .rm-decor{width:130px;height:130px;border-radius:50%;border:1.5px solid rgba(10,22,40,0.07);flex-shrink:0;margin:0 14px;position:relative;display:flex;align-items:center;justify-content:center}
+    .rm-decor::before{content:'';position:absolute;width:86px;height:86px;border-radius:50%;border:1.5px solid rgba(10,22,40,0.045)}
+    .rm-decor::after{content:'';position:absolute;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(10,22,40,0.03)}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const PAGES = [
+  ['Home',                'index.html'],
+  ['Werkervaring',        'stage-werkervaring.html'],
+  ['Profilering',         'honours-traject.html'],
+  ['Leerplan & Minor',    'leerplan-minor.html'],
+  ['Werkveld & Toekomst', 'toekomstig-werkveld.html'],
+  ['Contact',             'contact.html'],
+];
+const CURRENT = 'toekomstig-werkveld.html';
+
+function useReveal(threshold = 0.10) {
+  const ref = useRef(null);
+  const [vis, setVis] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVis(true); io.disconnect(); }
+    }, { threshold });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return [ref, vis];
+}
+
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const h = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', h, { passive: true });
+    return () => window.removeEventListener('scroll', h);
+  }, []);
+  return (
+    <nav className={`nav-wrap${scrolled ? ' scrolled' : ''}`}>
+      <div className="nav-inner">
+        <a href="index.html" className="nav-logo">Vince<span style={{color:'#C8A96E'}}>.</span></a>
+        <div className="nav-links">
+          {PAGES.map(([label, href]) => (
+            <a key={href} href={href} className="nav-link"
+              style={href === CURRENT ? {opacity:1, borderBottom:'1.5px solid #C8A96E', paddingBottom:2} : {}}
+            >{label}</a>
+          ))}
+        </div>
+        <a href="contact.html" className="btn-navy">Neem contact op</a>
+      </div>
+    </nav>
+  );
+}
+
+function Footer() {
+  return (
+    <footer style={{padding:'28px 44px',background:'#0A1628',display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:12}}>
+      <span style={{fontFamily:'Cormorant Garamond',fontSize:19,fontWeight:600,color:'rgba(255,255,255,0.9)'}}>Vince<span style={{color:'#C8A96E'}}>.</span></span>
+      <span style={{fontFamily:'DM Sans',fontSize:12,color:'rgba(255,255,255,0.32)'}}>© 2024 VinceVastgoed — Hogeschool Rotterdam</span>
+      <span style={{fontFamily:'DM Sans',fontSize:12,color:'rgba(255,255,255,0.32)',letterSpacing:'0.05em'}}>Vastgoedkunde · Perspectief Werkveld</span>
+    </footer>
+  );
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+function Hero() {
+  return (
+    <section style={{minHeight:'85vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'120px 44px 80px',position:'relative',overflow:'hidden',textAlign:'center'}}>
+      <div className="orb" style={{width:600,height:600,background:'radial-gradient(circle,rgba(200,169,110,0.10) 0%,transparent 70%)',top:'-10%',left:'50%',transform:'translateX(-50%)'}} />
+      <div className="orb" style={{width:400,height:400,background:'radial-gradient(circle,rgba(138,174,200,0.12) 0%,transparent 70%)',bottom:'0%',right:'5%'}} />
+
+      <div style={{maxWidth:760,position:'relative',zIndex:2}}>
+        <div className="rise d0" style={{marginBottom:24}}>
+          <div className="hbadge"><span>◈</span> Visie op de sector</div>
+        </div>
+        <div className="rise d1">
+          <h1 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(56px,8vw,96px)',fontWeight:700,lineHeight:0.92,letterSpacing:'-0.04em',color:'#0A1628',marginBottom:4}}>
+            Perspectief op het
+          </h1>
+          <h1 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(56px,8vw,96px)',fontWeight:300,fontStyle:'italic',lineHeight:0.92,letterSpacing:'-0.035em',color:'#0A1628',marginBottom:30}}>
+            werkveld
+          </h1>
+        </div>
+        <div className="rise d2" style={{display:'flex',justifyContent:'center',marginBottom:28}}>
+          <div style={{width:48,height:2,background:'linear-gradient(90deg,rgba(200,169,110,0.2),#C8A96E,rgba(200,169,110,0.2))',borderRadius:1}} />
+        </div>
+        <div className="rise d3">
+          <p style={{fontFamily:'DM Sans',fontSize:16,fontWeight:300,color:'#0A1628',opacity:0.60,lineHeight:1.82}}>
+            Ik heb een duidelijke mening over de vastgoedsector. En ik weet ook wel ongeveer wat ik zelf wil. Op deze pagina leg ik beide uit: wat ik van het werkveld vind, en hoe ik mijn toekomst zie.
+          </p>
+        </div>
+      </div>
+
+      <div style={{position:'absolute',bottom:38,left:'50%',transform:'translateX(-50%)',display:'flex',flexDirection:'column',alignItems:'center',gap:8,opacity:0.38,zIndex:2}}>
+        <span style={{fontFamily:'DM Sans',fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase'}}>Mijn kijk</span>
+        <div style={{width:1,height:44,background:'#0A1628',transformOrigin:'top'}} className="scroll-line" />
+      </div>
+    </section>
+  );
+}
+
+/* ── Sectorblik: kritische kijk op de sector ─────────────── */
+function SectorOutlook() {
+  const [hRef, hVis] = useReveal();
+  const [r1, v1] = useReveal();
+  const [r2, v2] = useReveal();
+
+  const cards = [
+    {
+      ref:r1, vis:v1, delay:0,
+      icon:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="1.6"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>,
+      title:'Overregulering & juridische obstakels',
+      body:'Nederland is wat mij betreft overgereguleerd. Projecten lopen vaak vast door bezwaarprocedures, erfdienstbaarheden of ander juridisch gedoe. Dat kost allemaal veel te veel tijd, en daar erger ik me aan.'
+    },
+    {
+      ref:r2, vis:v2, delay:120,
+      icon:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+      title:'Maatschappelijke druk op ontwikkelaars',
+      body:'Ontwikkelaars moeten steeds meer laten zien dat hun project iets toevoegt aan de buurt of de stad. Tenders gaan dan vaak naar wie daar het mooiste verhaal over schrijft. Dat is niet hoe ik zelf wil werken. Ik wil liever zelf bepalen hoe ik iets aanpak, zonder afhankelijk te zijn van een aanbesteding.'
+    }
+  ];
+
+  return (
+    <section style={{padding:'40px 44px 100px',background:'#F5F4F0',position:'relative',overflow:'hidden'}}>
+      <div className="orb" style={{width:520,height:520,background:'radial-gradient(circle,rgba(200,169,110,0.07) 0%,transparent 70%)',top:'5%',left:'-10%'}} />
+      <div style={{maxWidth:1000,margin:'0 auto',position:'relative',zIndex:2}}>
+        <div ref={hRef} style={{marginBottom:56,opacity:hVis?1:0,transform:hVis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Mijn kijk op de sector</span></div>
+          <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(40px,5.5vw,60px)',fontWeight:700,lineHeight:1.04,letterSpacing:'-0.032em',color:'#0A1628'}}>
+            Mijn mening over<br /><span style={{fontStyle:'italic',fontWeight:300}}>het vakgebied</span>
+          </h2>
+        </div>
+
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(320px, 1fr))',gap:28}}>
+          {cards.map((c,i) => (
+            <div key={i} ref={c.ref} className="gallery-card" style={{
+              padding:'32px 32px 36px',
+              opacity:c.vis?1:0,
+              transform:c.vis?'translateY(0)':'translateY(28px)',
+              transition:`opacity 0.8s cubic-bezier(0.22,1,0.36,1) ${c.delay}ms, transform 0.8s cubic-bezier(0.22,1,0.36,1) ${c.delay}ms`
+            }}>
+              <div style={{width:46,height:46,borderRadius:14,background:'linear-gradient(135deg,rgba(200,169,110,0.16),rgba(200,169,110,0.05))',border:'1px solid rgba(200,169,110,0.30)',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:22}}>
+                {c.icon}
+              </div>
+              <h3 style={{fontFamily:'Cormorant Garamond',fontSize:24,fontWeight:600,color:'#0A1628',lineHeight:1.2,marginBottom:14,letterSpacing:'-0.02em'}}>{c.title}</h3>
+              <p style={{fontFamily:'DM Sans',fontSize:14,fontWeight:300,color:'#0A1628',opacity:0.62,lineHeight:1.8}}>{c.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Toekomstvisie als tijdlijn ──────────────────────────── */
+function FuturePath() {
+  const steps = [
+    { v:'Nu', label:'Bouwen aan kapitaal én kennis', desc:'Voorlopig blijf ik bij mijn huidige werkgever. Ik leer veel, neem initiatief en bouw ondertussen aan kapitaal en kennis. Geen haast, maar wel zo dat ik er klaar voor ben als er een kans voorbijkomt.' },
+    { v:'Op termijn', label:'Eigen panden herontwikkelen en transformeren', desc:'Ik wil geen klassieke projectontwikkelaar worden. Liever koop ik zelf panden om op te knappen of te verbouwen, en daarna te verkopen of te verhuren. Het liefst oude panden met karakter, met originele bakstenen en kozijnen. Dat wil ik zelf doen, zonder aanbestedingen of tenders van de gemeente.' },
+    { v:'Einddoel', label:'Voor mezelf beginnen', desc:'Op een gegeven moment wil ik voor mezelf beginnen. Maar pas als ik er klaar voor ben, qua kennis en geld. Geen vaste planning, het komt wanneer het komt.' },
+  ];
+
+  return (
+    <section style={{padding:'100px 44px 120px',background:'linear-gradient(180deg,#F5F4F0 0%,#EEEEE8 100%)',position:'relative',overflow:'hidden'}}>
+      <div className="orb" style={{width:500,height:500,background:'radial-gradient(circle,rgba(200,169,110,0.07) 0%,transparent 70%)',top:'10%',right:'-8%'}} />
+
+      <div style={{maxWidth:860,margin:'0 auto',position:'relative',zIndex:2}}>
+        <FuturePathHeader />
+
+        <div className="rm-track">
+          <div className="rm-line" />
+          {steps.map((s, i) => {
+            const [ref, vis] = useReveal();
+            const isLeft = i % 2 === 0;
+
+            const pill = (
+              <div style={{display:'flex',alignItems:'center'}}>
+                {isLeft && <div className="rm-decor" />}
+                <div className="rm-pill">
+                  <span className="rm-pill-v">{s.v}</span>
+                  <span className="rm-pill-sub">Toekomstplan</span>
+                </div>
+                {!isLeft && <div className="rm-decor" />}
+              </div>
+            );
+
+            const card = (
+              <div className="rm-card">
+                <div className="rm-card-title">{s.label}</div>
+                <div className="rm-card-rule" />
+                <p className="rm-card-desc">{s.desc}</p>
+              </div>
+            );
+
+            return (
+              <div key={i} ref={ref} className="rm-step" style={{
+                opacity:vis?1:0,
+                transform:vis?'translateY(0)':'translateY(20px)',
+                transition:`opacity 0.75s cubic-bezier(0.22,1,0.36,1) ${i*110}ms,transform 0.75s cubic-bezier(0.22,1,0.36,1) ${i*110}ms`
+              }}>
+                <div className="rm-half rm-half-left">{isLeft ? pill : card}</div>
+                <div className="rm-dot" />
+                <div className="rm-half rm-half-right">{isLeft ? card : pill}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FuturePathHeader() {
+  const [hRef, hVis] = useReveal();
+  return (
+    <div ref={hRef} style={{marginBottom:72,textAlign:'center',opacity:hVis?1:0,transform:hVis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+      <div className="section-label" style={{justifyContent:'center'}}><div className="section-label-bar" /><span className="section-label-text">Mijn toekomstplan</span></div>
+      <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(40px,5.5vw,62px)',fontWeight:700,lineHeight:1.02,letterSpacing:'-0.032em',color:'#0A1628'}}>
+        Mijn pad als<br /><span style={{fontStyle:'italic',fontWeight:300}}>vastgoedprofessional</span>
+      </h2>
+      <p style={{fontFamily:'DM Sans',fontSize:14,fontWeight:300,color:'#0A1628',opacity:0.52,lineHeight:1.78,maxWidth:520,margin:'18px auto 0'}}>
+        Geen haast, maar wel een duidelijke richting: eerst groeien in mijn huidige baan, en op een dag mijn eigen panden herontwikkelen.
+      </p>
+    </div>
+  );
+}
+
+/* ── CTA ────────────────────────────────────────────────── */
+function ClosingCTA() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{padding:'100px 44px',background:'#EFF0EB',position:'relative'}}>
+      <div className="orb" style={{width:480,height:480,background:'radial-gradient(circle,rgba(138,174,200,0.12) 0%,transparent 70%)',bottom:'-20%',right:'-5%'}} />
+      <div ref={ref} style={{maxWidth:700,margin:'0 auto',textAlign:'center',position:'relative',zIndex:2,opacity:vis?1:0,transform:vis?'translateY(0)':'translateY(28px)',transition:'opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1)'}}>
+        <h2 style={{fontFamily:'Cormorant Garamond',fontSize:'clamp(38px,5.5vw,64px)',fontWeight:700,lineHeight:1.02,letterSpacing:'-0.032em',color:'#0A1628',marginBottom:20}}>
+          Klaar om kennis<br /><span style={{fontStyle:'italic',fontWeight:300}}>te maken?</span>
+        </h2>
+        <p style={{fontFamily:'DM Sans',fontSize:15,fontWeight:300,color:'#0A1628',opacity:0.58,lineHeight:1.78,marginBottom:44}}>
+          Heb je vragen over mijn portfolio of wil je gewoon kennismaken? Ik hoor graag van je.
+        </p>
+        <div style={{display:'flex',gap:14,justifyContent:'center',flexWrap:'wrap'}}>
+          <a href="contact.html" className="btn-navy">Neem contact op</a>
+          <a href="leerplan-minor.html" className="btn-ghost">Terug naar leerplannen</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (<><Nav /><Hero /><SectorOutlook /><FuturePath /><ClosingCTA /><Footer /></>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
