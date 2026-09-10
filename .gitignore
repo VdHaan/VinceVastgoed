@@ -24,3 +24,6 @@ npm-debug.log*
 # Build output
 dist/
 build/
+
+# Puppeteer screenshots (lokaal)
+temporary screenshots/

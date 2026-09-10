@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mijn stage in Marbella — Vince de Haan</title>
+  <meta name="description" content="Vier maanden stage bij MarbellaRents aan de Costa del Sol: het werk, wonen in Spanje, het leven naast de stage en wat ik eraan overhoud.">
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.8.7/babel.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+
+  <style>
+    /* Alleen voor deze pagina */
+
+    /* Terug-link boven de titel */
+    .terug {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 400;
+      letter-spacing: 0.04em; color: rgba(255,255,255,0.5); text-decoration: none;
+      transition: color 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .terug:hover { color: var(--gold); transform: translateX(-3px); }
+    .terug:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+    /* Meta onder de titel in de donkere kop */
+    .kop-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+    .kop-meta-item {
+      border-radius: 12px; padding: 12px 18px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .kop-meta-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+    .kop-meta-val   { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.92); margin-top: 2px; }
+
+    /* Hoofdstuk: video naast tekst, om en om */
+    .hoofdstuk { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 60px; align-items: center; }
+    .hoofdstuk + .hoofdstuk { margin-top: 96px; }
+    .hoofdstuk-video { position: relative; padding-top: 56.25%; border-radius: 18px; overflow: hidden; background: #0A1628;
+                       box-shadow: 0 28px 64px rgba(10,22,40,0.16), 0 6px 18px rgba(10,22,40,0.08); }
+    .hoofdstuk-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .hoofdstuk.gedraaid .hoofdstuk-video { order: 2; }
+
+    @media (max-width: 900px) {
+      .hoofdstuk { grid-template-columns: 1fr; gap: 28px; }
+      .hoofdstuk + .hoofdstuk { margin-top: 68px; }
+      .hoofdstuk.gedraaid .hoofdstuk-video { order: 0; }
+    }
+
+    /* Drie observaties naast het werk */
+    .observaties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    @media (max-width: 1000px) { .observaties { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 680px)  { .observaties { grid-template-columns: 1fr; } }
+
+    /* Meeneem-kaarten */
+    .meeneem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    @media (max-width: 1000px) { .meeneem-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 680px)  { .meeneem-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="assets/site.js"></script>
+<script type="text/babel">
+
+/* ── Kop ─────────────────────────────────────────────────── */
+function Kop() {
+  return (
+    <section style={{ background:'#0A1628', padding:'150px 44px 110px', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:640, height:640, background:'radial-gradient(circle, rgba(200,169,110,0.16) 0%, transparent 70%)', top:'-30%', right:'-6%' }} />
+      <div className="orb" style={{ width:520, height:520, background:'radial-gradient(circle, rgba(60,110,180,0.16) 0%, transparent 70%)', bottom:'-30%', left:'-8%' }} />
+
+      <div style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2 }}>
+        <a href="werkervaring.html" className="terug">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+          Terug naar Werkervaring
+        </a>
+
+        <div style={{ marginTop:30, maxWidth:760 }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Internationale werkstage 2025</span></div>
+          <h1 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(44px,6.4vw,76px)', fontWeight:700, lineHeight:0.98, letterSpacing:'-0.038em', color:'white', marginBottom:16 }}>
+            Vier maanden Marbella
+          </h1>
+          <p style={{ fontFamily:'DM Sans', fontSize:16, fontWeight:300, color:'rgba(255,255,255,0.58)', lineHeight:1.85, maxWidth:600 }}>
+            Wat de stage bij MarbellaRents echt inhield: het werk, het wonen, het leven ernaast en het antwoord op de vraag waarmee ik erheen ging.
+          </p>
+
+          <div className="kop-meta">
+            {[['Locatie','Marbella, Spanje'],
+              ['Bedrijf','MarbellaRents'],
+              ['Duur','4 maanden'],
+              ['Periode','Vanaf september 2025']].map(([label, val]) => (
+              <div key={label} className="kop-meta-item">
+                <div className="kop-meta-label">{label}</div>
+                <div className="kop-meta-val">{val}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Waarom Marbella ─────────────────────────────────────── */
+function Waarom() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{ padding:'110px 44px 90px', background:'#F5F4F0', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:600, height:600, background:'radial-gradient(circle, rgba(210,120,80,0.08) 0%, transparent 70%)', top:'-15%', left:'-8%' }} />
+
+      <div ref={ref} style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2, ...revealStyle(vis) }}>
+        <div style={{ maxWidth:720 }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Hoe ik er terechtkwam</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(34px,4.4vw,52px)', fontWeight:700, lineHeight:1.05, letterSpacing:'-0.03em', color:'#0A1628', marginBottom:26 }}>
+            Ik wilde weten of de makelaardij iets voor mij was
+          </h2>
+          <div className="gold-line" style={{ marginBottom:28 }} />
+
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9, marginBottom:18 }}>
+            Voor mijn stage koos ik bewust voor een omgeving buiten Nederland. Ik wilde een beeld krijgen van makelaardij in de praktijk, en dan ook in een markt die wat voorstelt. Marbella bood dat: een internationale omgeving, hoge vastgoedwaarden en een segment dat zich duidelijk onderscheidt van de Nederlandse markt.
+          </p>
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9, marginBottom:18 }}>
+            Via een bemiddelingsbureau dat stages in Spanje regelt kwam ik terecht bij MarbellaRents, een bedrijf gespecialiseerd in de verhuur van luxe vakantievilla's en appartementen aan de Costa del Sol. Mijn werkzaamheden bestonden uit het begeleiden van check-ins en check-outs en het beheren van de vastgoedlistings op de website. Operationeel werk, maar het gaf me een goed beeld van hoe een verhuurbedrijf in de praktijk functioneert.
+          </p>
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9 }}>
+            Ik ging er naartoe met één open vraag: wil ik iets in de makelaardij? Vier maanden later had ik het antwoord — en het was niet het antwoord dat ik vooraf verwachtte.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── De stage in drie hoofdstukken (video's) ─────────────── */
+function Hoofdstuk({ item, i }) {
+  const [ref, vis] = useReveal();
+  const gedraaid = i % 2 === 1;
+  return (
+    <div ref={ref} className={'hoofdstuk' + (gedraaid ? ' gedraaid' : '')} style={revealStyle(vis, { y:34, duration:0.85 })}>
+      <div className="hoofdstuk-video">
+        <iframe src={`https://www.youtube.com/embed/${item.videoId}`} title={item.titel} loading="lazy" allowFullScreen />
+      </div>
+
+      <div>
+        <div style={{ display:'flex', alignItems:'baseline', gap:13, marginBottom:12 }}>
+          <span style={{ fontFamily:'Cormorant Garamond', fontSize:34, fontWeight:700, color:'#C8A96E', lineHeight:1, letterSpacing:'-0.04em' }}>{item.num}</span>
+          <span style={{ fontFamily:'DM Sans', fontSize:10.5, color:'#C8A96E', fontWeight:500, letterSpacing:'0.1em', textTransform:'uppercase' }}>{item.label}</span>
+        </div>
+        <h3 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(26px,3vw,34px)', fontWeight:600, color:'#0A1628', lineHeight:1.14, letterSpacing:'-0.02em', marginBottom:16 }}>{item.titel}</h3>
+        <div style={{ width:'100%', height:1, background:'linear-gradient(90deg,rgba(200,169,110,0.32),transparent)', marginBottom:18 }} />
+        <p style={{ fontFamily:'DM Sans', fontSize:14.5, fontWeight:300, color:'#0A1628', opacity:0.65, lineHeight:1.85 }}>{item.tekst}</p>
+        {item.punten && (
+          <ul style={{ listStyle:'none', display:'flex', flexDirection:'column', gap:9, marginTop:18 }}>
+            {item.punten.map((p, k) => (
+              <li key={k} style={{ display:'flex', gap:11, alignItems:'flex-start', fontFamily:'DM Sans', fontSize:14, fontWeight:300, color:'#0A1628', opacity:0.65, lineHeight:1.65 }}>
+                <span style={{ width:5, height:5, borderRadius:'50%', background:'#C8A96E', flexShrink:0, marginTop:8 }} />{p}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const HOOFDSTUKKEN = [
+  {
+    num:'01', label:'Eerste weken · Context', titel:'Aankomst en oriëntatie',
+    videoId:'5AnrtEvvyTI',
+    tekst:'In september 2025 vertrok ik naar Marbella voor een stage bij MarbellaRents, een verhuurbedrijf in luxe vakantievilla’s aan de Costa del Sol. Ik ging er bewust naartoe met een open vraag: wil ik iets in de makelaardij? Die eerste weken draaiden meer om aankomen dan om het werk zelf. Alleen wonen in een ander land is een ander verhaal dan je je van tevoren voorstelt.',
+    punten:null
+  },
+  {
+    num:'02', label:'Taken · Verantwoordelijkheden', titel:'Hoe een werkweek eruitzag',
+    videoId:'i8BN-t7yCiE',
+    tekst:'Een overzicht van de werkzaamheden tijdens de stage. Wat deed ik dagelijks, welke projecten waren er en hoe zag een gemiddelde werkdag eruit?',
+    punten:[
+      'Check-ins en check-outs begeleiden van gasten in de verhuurvilla’s en appartementen',
+      'Vastgoedlistings beheren en bijwerken op de website van MarbellaRents',
+      'Communiceren met gasten over vragen, aankomst en bijzonderheden rondom hun verblijf',
+      'Kennismaken met de operationele kant van een luxe vastgoedverhuurbedrijf aan de Costa del Sol'
+    ]
+  },
+  {
+    num:'03', label:'Reflectie · Groei', titel:'Leerpunten en wat ik meeneem',
+    videoId:'NBrt3ToMMOY',
+    tekst:'Makelaardij is niks voor mij. Dat is de eerlijke conclusie, en ik ben blij dat ik daar achter gekomen ben. Voor mijn loopbaan betekent dat ik mijn focus volledig leg op vastgoedinvestering en transformatie, en niet op bemiddeling.',
+    punten:null
+  }
+];
+
+function Hoofdstukken() {
+  const [hRef, hVis] = useReveal();
+  return (
+    <section style={{ padding:'20px 44px 120px', background:'linear-gradient(180deg,#F5F4F0 0%,#EEEEE8 100%)', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:620, height:620, background:'radial-gradient(circle,rgba(210,120,80,0.07) 0%,transparent 70%)', top:'2%', right:'-10%' }} />
+      <div style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2 }}>
+        <div ref={hRef} style={{ marginBottom:64, ...revealStyle(hVis) }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Op video</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(34px,4.4vw,52px)', fontWeight:700, lineHeight:1.05, letterSpacing:'-0.03em', color:'#0A1628' }}>
+            De stage in drie hoofdstukken
+          </h2>
+          <p style={{ fontFamily:'DM Sans', fontSize:14.5, fontWeight:300, color:'#0A1628', opacity:0.58, lineHeight:1.8, maxWidth:560, marginTop:14 }}>
+            Tijdens de stage heb ik drie video’s gemaakt: het begin, het werk zelf en de terugblik.
+          </p>
+        </div>
+
+        {HOOFDSTUKKEN.map((h, i) => <Hoofdstuk key={h.num} item={h} i={i} />)}
+      </div>
+    </section>
+  );
+}
+
+/* ── Wonen in Marbella ───────────────────────────────────── */
+function Wonen() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{ padding:'110px 44px 100px', background:'#EFF0EB', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:540, height:540, background:'radial-gradient(circle,rgba(60,110,180,0.09) 0%,transparent 70%)', bottom:'-10%', left:'-6%' }} />
+
+      <div ref={ref} style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2, ...revealStyle(vis) }}>
+        <div style={{ maxWidth:720 }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Wonen</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(34px,4.4vw,52px)', fontWeight:700, lineHeight:1.05, letterSpacing:'-0.03em', color:'#0A1628', marginBottom:26 }}>
+            Alleen wonen in een land dat je niet kent
+          </h2>
+          <div className="gold-line" style={{ marginBottom:28 }} />
+
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9, marginBottom:18, maxWidth:660 }}>
+            Ik kwam terecht in El Rosario, een woonwijk aan de oostkant van Marbella. Ik woonde daar alleen, in een land waar ik niemand kende.
+          </p>
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9, marginBottom:18, maxWidth:660 }}>
+            Wat ik daarvan onderschat had, is hoeveel je opeens zelf moet regelen. Thuis loopt dat vanzelf; daar was er niemand die iets even voor me oploste. Dat was het lastigste deel van de stage, en achteraf ook het nuttigste — je leert snel als het niet anders kan.
+          </p>
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9, maxWidth:660 }}>
+            Mensen leren kennen ging daar dan ook niet vanzelf, en zeker niet via het werk alleen.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Naast het werk ──────────────────────────────────────── */
+function NaastHetWerk() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{ padding:'110px 44px 100px', background:'#F5F4F0', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:580, height:580, background:'radial-gradient(circle,rgba(200,169,110,0.10) 0%,transparent 70%)', top:'-10%', right:'-8%' }} />
+
+      <div ref={ref} style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2, ...revealStyle(vis) }}>
+        <div style={{ maxWidth:720, marginBottom:40 }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Naast het werk</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(34px,4.4vw,52px)', fontWeight:700, lineHeight:1.05, letterSpacing:'-0.03em', color:'#0A1628', marginBottom:26 }}>
+            Padel, mensen en een ander ritme
+          </h2>
+          <div className="gold-line" />
+        </div>
+
+        <div style={{ maxWidth:720, marginBottom:46 }}>
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9, marginBottom:18 }}>
+            Dat ging uiteindelijk via padel. Ik speelde ongeveer vijf keer per week, met banen en partijen die ik via Playtomic boekte: je schuift aan bij een groepje dat nog iemand zoekt, en een uur later heb je gespeeld.
+          </p>
+          <p style={{ fontFamily:'DM Sans', fontSize:15.5, fontWeight:300, color:'#0A1628', opacity:0.68, lineHeight:1.9 }}>
+            Zo speelde ik vooral met Spanjaarden, en dat was het leukste wat ik daar naast het werk heb gedaan. Het is ook de snelste manier om ergens binnen te komen: je begint als de buitenlander op de baan en na een paar potjes hoor je er gewoon bij.
+          </p>
+        </div>
+
+        <div className="observaties">
+          {[['Twee werelden','Het verschil tussen de mensen die er wonen en de mensen die er neerstrijken is groot. Om het uitgaansleven hangt een internationale groep met veel geld, veel patserij en veel alcohol. Daarnaast heb je de Spanjaarden die er gewoon hun leven leiden.'],
+            ['Nergens haast','Alles gaat er rustig aan, niemand loopt te jagen. Als Nederlander moet je daar even aan wennen: hier kijk je op de klok, daar kijken ze of het vandaag ook nog kan.'],
+            ['Puerto Banús','De jachthaven van Marbella, waar het geld het duidelijkst zichtbaar is. Daar kon ik met open mond naar de auto\u2019s staan kijken.']].map(([kop, tekst], i) => {
+            const [ref, vis] = useReveal();
+            return (
+              <div key={kop} ref={ref} className="glass exp-card"
+                   style={{ borderRadius:18, padding:'26px 26px 28px', ...revealStyle(vis, { y:24, delay:i * 80, duration:0.75 }) }}>
+                <h3 style={{ fontFamily:'Cormorant Garamond', fontSize:22, fontWeight:600, color:'#0A1628', lineHeight:1.2, marginBottom:12 }}>{kop}</h3>
+                <div style={{ width:'100%', height:1, background:'linear-gradient(90deg,rgba(200,169,110,0.28),transparent)', marginBottom:14 }} />
+                <p style={{ fontFamily:'DM Sans', fontSize:13.5, fontWeight:300, color:'#0A1628', opacity:0.63, lineHeight:1.8 }}>{tekst}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Wat ik meeneem ──────────────────────────────────────── */
+const MEENEEM = [
+  { kop:'De richting is scherper', tekst:'Makelaardij is niks voor mij, en ik ben blij dat ik daar achter ben gekomen. Mijn focus ligt nu volledig op vastgoedinvestering en transformatie, niet op bemiddeling.' },
+  { kop:'Connecties wegen zwaarder dan een diploma', tekst:'In vastgoed is doorslaggevend wie je kent. Dat neem ik mee door vanaf nu bewust te netwerken binnen de vastgoedwereld.' },
+  { kop:'De mensen maken het werk', tekst:'De cultuur en de mensen binnen een bedrijf zijn minstens zo belangrijk als de functie zelf. Daar let ik bij elke volgende stap op.' },
+];
+
+function Meeneem() {
+  const [hRef, hVis] = useReveal();
+  return (
+    <section style={{ padding:'110px 44px 120px', background:'#EFF0EB', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:520, height:520, background:'radial-gradient(circle,rgba(200,169,110,0.09) 0%,transparent 70%)', top:'-8%', left:'-6%' }} />
+
+      <div style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2 }}>
+        <div ref={hRef} style={{ marginBottom:52, maxWidth:720, ...revealStyle(hVis) }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">De opbrengst</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(34px,4.4vw,52px)', fontWeight:700, lineHeight:1.05, letterSpacing:'-0.03em', color:'#0A1628' }}>
+            Wat ik eraan overhoud
+          </h2>
+        </div>
+
+        <div className="meeneem-grid">
+          {MEENEEM.map((m, i) => {
+            const [ref, vis] = useReveal();
+            return (
+              <div key={m.kop} ref={ref} className="glass exp-card"
+                   style={{ borderRadius:18, padding:'28px 28px 30px', ...revealStyle(vis, { y:26, delay:i * 80, duration:0.75 }) }}>
+                <h3 style={{ fontFamily:'Cormorant Garamond', fontSize:23, fontWeight:600, color:'#0A1628', lineHeight:1.2, marginBottom:13 }}>{m.kop}</h3>
+                <div style={{ width:'100%', height:1, background:'linear-gradient(90deg,rgba(200,169,110,0.28),transparent)', marginBottom:15 }} />
+                <p style={{ fontFamily:'DM Sans', fontSize:13.5, fontWeight:300, color:'#0A1628', opacity:0.63, lineHeight:1.8 }}>{m.tekst}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Afsluiter ───────────────────────────────────────────── */
+function Afsluiter() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{ padding:'100px 44px', background:'#0A1628', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:480, height:480, background:'radial-gradient(circle,rgba(200,169,110,0.09) 0%,transparent 70%)', top:'-20%', left:'5%' }} />
+      <div ref={ref} style={{ maxWidth:640, margin:'0 auto', textAlign:'center', position:'relative', zIndex:2, ...revealStyle(vis) }}>
+        <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(34px,4.6vw,54px)', fontWeight:700, lineHeight:1.03, letterSpacing:'-0.035em', color:'white', marginBottom:18 }}>
+          En de rest van mijn werkervaring?
+        </h2>
+        <p style={{ fontFamily:'DM Sans', fontSize:15, fontWeight:300, color:'rgba(255,255,255,0.55)', lineHeight:1.78, marginBottom:36 }}>
+          Alle plekken waar ik gewerkt heb, en wat ik in de praktijk heb gedaan.
+        </p>
+        <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
+          <a href="werkervaring.html" className="btn-gold-ghost">Terug naar Werkervaring</a>
+          <a href="contact.html" className="btn-gold-ghost">Contact</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (<><Nav /><Kop /><Waarom /><Hoofdstukken /><Wonen /><NaastHetWerk /><Meeneem /><Afsluiter /><Footer note="Stage · Marbella 2025" /></>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

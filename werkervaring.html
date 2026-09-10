@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Werkervaring — Vince de Haan</title>
+  <meta name="description" content="Alle plekken waar Vince de Haan gewerkt heeft, van vakkenvuller tot werkstudent, met de stage bij een luxe vakantieverhuurder in Marbella als grootste stap.">
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.8.7/babel.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+
+  <style>
+    /* Alleen voor deze pagina */
+    .exp-scroll-track { scrollbar-width: none; }
+    .exp-scroll-track::-webkit-scrollbar { display: none; }
+
+    .stage-split { display: flex; align-items: center; gap: 72px; }
+    .stage-photo { position: relative; width: 420px; height: 560px; flex-shrink: 0; }
+
+    @media (max-width: 900px) {
+      .stage-split { flex-direction: column; gap: 40px; }
+      /* Niet verkleinen maar schalen, anders verschuift de uitsnede van de foto */
+      .stage-photo { transform: scale(0.66); transform-origin: top center; margin-bottom: -190px; }
+    }
+    /* Ervaringen: foto met een zin eronder */
+    .erv-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px; align-items: stretch;
+    }
+    .erv-kaart { display: flex; flex-direction: column; height: 100%; }
+    .erv-body { flex: 1; display: flex; flex-direction: column; }
+    .erv-titel { min-height: 2.36em; }
+    .erv-foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0A1628; }
+    .erv-foto img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .erv-kaart:hover .erv-foto img { transform: scale(1.045); }
+    /* Donkere voet, zodat elke foto dezelfde diepte krijgt */
+    .erv-foto::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(10,22,40,0.42) 0%, rgba(10,22,40,0) 55%);
+    }
+    @media (max-width: 1000px) { .erv-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 680px)  { .erv-grid { grid-template-columns: 1fr; } }
+
+    /* Knop onder het raster: zet er telkens drie ervaringen bij */
+    .erv-meer-rij { display: flex; justify-content: center; margin-top: 42px; }
+    .erv-meer {
+      background: transparent; color: #8B6811;
+      border: 1px solid rgba(200,169,110,0.55);
+      padding: 12px 30px; border-radius: 100px;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 13.5px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .erv-meer:hover { border-color: #C8A96E; background: rgba(200,169,110,0.12); transform: translateY(-2px); }
+    .erv-meer:focus-visible { outline: 2px solid #C8A96E; outline-offset: 3px; }
+    .erv-meer:active { transform: translateY(0) scale(0.98); }
+    .erv-meer svg { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+    .erv-meer.is-open svg { transform: rotate(180deg); }
+
+    @media (max-width: 768px) {
+      .exp-scroll-track { margin-left: -20px !important; margin-right: -20px !important; padding-left: 20px !important; padding-right: 20px !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="assets/site.js"></script>
+<script type="text/babel">
+
+/* ── Kop ─────────────────────────────────────────────────── */
+function Hero() {
+  return (
+    <section style={{ minHeight:'62vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'150px 44px 70px', position:'relative', overflow:'hidden', textAlign:'center' }}>
+      <div className="orb" style={{ width:600, height:600, background:'radial-gradient(circle, rgba(200,169,110,0.10) 0%, transparent 70%)', top:'-20%', left:'50%', transform:'translateX(-50%)' }} />
+      <div className="orb" style={{ width:420, height:420, background:'radial-gradient(circle, rgba(138,174,200,0.12) 0%, transparent 70%)', bottom:'-10%', right:'2%' }} />
+
+      <div style={{ maxWidth:720, position:'relative', zIndex:2 }}>
+        <div className="rise d0" style={{ marginBottom:24 }}>
+          <div className="hbadge"><span>◈</span> Sinds 2021 aan het werk</div>
+        </div>
+        <div className="rise d1">
+          <h1 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(52px,7.5vw,92px)', fontWeight:700, lineHeight:0.94, letterSpacing:'-0.038em', color:'#0A1628', marginBottom:26 }}>
+            Werkervaring
+          </h1>
+        </div>
+        <div className="rise d2" style={{ display:'flex', justifyContent:'center', marginBottom:26 }}>
+          <div className="gold-line" />
+        </div>
+        <div className="rise d3">
+          <p style={{ fontFamily:'DM Sans', fontSize:16, fontWeight:300, color:'#0A1628', opacity:0.60, lineHeight:1.82 }}>
+            Van vakkenvuller tot werkstudent. Elke plek heeft me iets geleerd over werken met mensen, en de stage in Marbella liet me vooral zien welke kant van vastgoed níet bij me past. Hieronder alles op een rij, en daarna de stage uitgelicht.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Kaart in de slideshow ───────────────────────────────── */
+function ExpCard({ period, title, company, description, tags = [], href, accent, delay = 0 }) {
+  const [ref, vis] = useReveal();
+  const Wrap = href ? 'a' : 'div';
+
+  return (
+    <Wrap ref={ref} href={href}
+      className="glass exp-card"
+      style={{
+        borderRadius:20, padding:32, flex:'0 0 300px', scrollSnapAlign:'start',
+        textDecoration:'none', color:'inherit', display:'block',
+        border: accent ? '1px solid rgba(200,169,110,0.55)' : undefined,
+        ...revealStyle(vis, { y:28, delay, duration:0.75 })
+      }}>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:18 }}>
+        <div>
+          <div style={{ fontFamily:'DM Sans', fontSize:11, color:'#C8A96E', fontWeight:500, letterSpacing:'0.07em', textTransform:'uppercase', marginBottom:7 }}>{period}</div>
+          <h3 style={{ fontFamily:'Cormorant Garamond', fontSize:23, fontWeight:600, color:'#0A1628', lineHeight:1.18 }}>{title}</h3>
+          <div style={{ fontFamily:'DM Sans', fontSize:13, opacity:0.52, marginTop:4 }}>{company}</div>
+        </div>
+        <div style={{ width:40, height:40, borderRadius:11, flexShrink:0,
+                      background:'linear-gradient(135deg, rgba(200,169,110,0.14), rgba(200,169,110,0.04))',
+                      border:'1px solid rgba(200,169,110,0.28)', display:'flex', alignItems:'center', justifyContent:'center' }}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="1.6"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+      </div>
+      <div style={{ width:'100%', height:1, background:'linear-gradient(90deg, rgba(200,169,110,0.28), transparent)', marginBottom:18 }} />
+      <p style={{ fontFamily:'DM Sans', fontSize:14, fontWeight:300, color:'#0A1628', opacity:0.63, lineHeight:1.78, marginBottom:18 }}>{description}</p>
+      {tags.length > 0 && (
+        <div style={{ display:'flex', flexWrap:'wrap', gap:8 }}>
+          {tags.map((t, i) => (
+            <span key={i} style={{ fontFamily:'DM Sans', fontSize:11, background:'rgba(10,22,40,0.055)',
+                                   border:'1px solid rgba(10,22,40,0.07)', borderRadius:100, padding:'4px 12px',
+                                   color:'#0A1628', opacity:0.68 }}>{t}</span>
+          ))}
+        </div>
+      )}
+      {href && (
+        <div style={{ marginTop:18, display:'flex', alignItems:'center', gap:7, fontFamily:'DM Sans', fontSize:12.5, color:'#8B6811', fontWeight:500 }}>
+          Lees over de stage
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      )}
+    </Wrap>
+  );
+}
+
+/* ── De slideshow ────────────────────────────────────────── */
+function Banen() {
+  const [hRef, hVis] = useReveal();
+
+  const jobs = [
+    {
+      period:'feb. 2026 — heden',
+      title:'Meewerken in de bouw',
+      company:'C.T.J. Exploitatie BV & Bausy Bouw — regio Utrecht · Op locatie',
+      description:'Twee dagen per week meedraaien in de uitvoering, op meerdere projecten tegelijk: de renovatie van een hotel, bedrijventerreinen en woon- en winkelruimte. Naast het werk op de vloer krijg ik ook het traject ervóór mee, door gesprekken met architecten en door zelf met de bouwtekeningen aan de slag te gaan.',
+      tags:['Uitvoering','Renovatie','Bouwtekeningen']
+    },
+    {
+      period:'feb. 2026 — heden',
+      title:'Werkstudent',
+      company:'PR Standbouw BV — Mijdrecht · Hybride',
+      description:'Werkzaamheden als werkstudent bij PR Standbouw BV. Combinatie van studie en praktijkervaring in een hybride werkomgeving vanuit Mijdrecht, Utrecht.',
+      tags:['Parttime','Hybride']
+    },
+    {
+      period:'mrt. 2024 — heden',
+      title:'Ober',
+      company:'Klein Kalfje Amsterdam — Amsterdam-Zuid · Op locatie',
+      description:'Bediening in een horecagelegenheid in Amsterdam-Zuid. Dagelijks klantcontact, zorgen voor een goede gastervaring en samenwerken in een dynamisch team.',
+      tags:['Klantenservice','Horeca','Toerisme']
+    },
+    {
+      period:'sep. 2025 — dec. 2025',
+      title:'Stagiair',
+      company:'MarbellaRents — Marbella · Op locatie',
+      description:'Vier maanden stage bij MarbellaRents, een luxe vastgoedverhuurbedrijf aan de Costa del Sol. Betrokken bij verhuurplanning, klantcontact en vastgoedbeheer in een internationale werkomgeving.',
+      tags:['Vastgoedbeheer','Vastgoedmanagementsystemen','Stage'],
+      href:'#stage', accent:true
+    },
+    {
+      period:'mrt. 2023 — apr. 2024',
+      title:'Bediening',
+      company:'Cobra Cafe — Amsterdam-Centrum · Op locatie',
+      description:'Bediening bij Cobra Cafe in het hart van Amsterdam. Verantwoordelijk voor gastvrijheid, tafelbediening en samenwerking in een bruisende horeca-omgeving.',
+      tags:['Horeca','Klantcontact','Teamwork']
+    },
+    {
+      period:'nov. 2022 — jul. 2023',
+      title:'Groenteman',
+      company:'Noort Groente enzo — Amsterdam',
+      description:'Werkzaam als groenteman bij Noort Groente enzo. Klantgericht werk, productkennis en dagelijkse operationele taken in een lokale, kleinschalige winkelomgeving.',
+      tags:['Parttime','Klantgerichtheid','Retail']
+    },
+    {
+      period:'sep. 2021 — mrt. 2022',
+      title:'Vakkenvuller',
+      company:'Albert Heijn — Amsterdam',
+      description:'Parttime vakkenvuller bij Albert Heijn. Verantwoordelijk voor het bijvullen van schappen, ordelijk houden van de winkel en ondersteuning van dagelijkse winkeloperaties.',
+      tags:['Parttime','Retail','Inzet']
+    }
+  ];
+
+  return (
+    <section style={{ padding:'20px 44px 120px', position:'relative', overflow:'hidden', background:'linear-gradient(180deg, #F5F4F0 0%, #EFF0EB 100%)' }}>
+      <div className="orb" style={{ width:640, height:640, background:'radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%)', top:0, left:-120 }} />
+
+      <div style={{ maxWidth:1240, margin:'0 auto', position:'relative', zIndex:2 }}>
+        <div ref={hRef} style={{ marginBottom:56, ...revealStyle(hVis) }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Werkervaring</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(38px,5vw,58px)', fontWeight:700, lineHeight:1.04, letterSpacing:'-0.032em', color:'#0A1628', marginBottom:14 }}>
+            Alle plekken waar ik heb gewerkt
+          </h2>
+          <p style={{ fontFamily:'DM Sans', fontSize:14, fontWeight:300, color:'#0A1628', opacity:0.5, lineHeight:1.78 }}>
+            Sleep opzij om verder terug in de tijd te gaan.
+          </p>
+        </div>
+
+        <div className="exp-scroll-track" style={{
+          display:'flex', gap:20, overflowX:'auto', overflowY:'hidden',
+          scrollSnapType:'x mandatory', WebkitOverflowScrolling:'touch',
+          paddingBottom:8, marginLeft:-44, marginRight:-44, paddingLeft:44, paddingRight:44
+        }}>
+          {jobs.map((j, i) => <ExpCard key={i} {...j} delay={i * 130} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Stage: introblok met foto ───────────────────────────── */
+function StageIntro() {
+  const [tRef, tVis] = useReveal();
+  const [pRef, pVis] = useReveal();
+
+  return (
+    <section id="stage" style={{ padding:'110px 44px 90px', background:'#F5F4F0', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:700, height:700, background:'radial-gradient(circle, rgba(210,120,80,0.09) 0%, transparent 70%)', top:'-15%', right:'-8%' }} />
+      <div className="orb" style={{ width:500, height:500, background:'radial-gradient(circle, rgba(60,110,180,0.09) 0%, transparent 70%)', bottom:'-5%', left:'-6%' }} />
+
+      <div className="stage-split" style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2 }}>
+
+        <div ref={tRef} style={{ flex:1, ...revealStyle(tVis, { x:-28, y:0 }) }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Internationale werkstage 2025</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(40px,5.5vw,62px)', fontWeight:700, lineHeight:0.98, letterSpacing:'-0.035em', color:'#0A1628', marginBottom:6 }}>
+            Marbella
+          </h2>
+          <p style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(22px,3vw,32px)', fontWeight:300, fontStyle:'italic', color:'#C8A96E', letterSpacing:'-0.02em', marginBottom:26 }}>
+            Costa del Sol, Spanje
+          </p>
+          <div className="gold-line" style={{ marginBottom:24 }} />
+
+          <p style={{ fontFamily:'DM Sans', fontSize:15, fontWeight:300, color:'#0A1628', opacity:0.65, lineHeight:1.85, marginBottom:16, maxWidth:460 }}>
+            Voor mijn stage koos ik bewust voor een omgeving buiten Nederland. Ik wilde een beeld krijgen van makelaardij in de praktijk, en dan ook in een markt die wat voorstelt. Marbella bood dat: een internationale omgeving, hoge vastgoedwaarden en een segment dat zich duidelijk onderscheidt van de Nederlandse markt.
+          </p>
+          <p style={{ fontFamily:'DM Sans', fontSize:15, fontWeight:300, color:'#0A1628', opacity:0.65, lineHeight:1.85, maxWidth:460 }}>
+            Mijn stageplaats was MarbellaRents, een bedrijf gespecialiseerd in de verhuur van luxe vakantievilla's en appartementen aan de Costa del Sol. Mijn werkzaamheden bestonden uit het begeleiden van check-ins en check-outs en het beheren van vastgoedlistings op de website. Operationeel werk, maar het gaf me een goed beeld van hoe een verhuurbedrijf in de praktijk functioneert.
+          </p>
+
+          <div style={{ marginTop:30, display:'flex', gap:12, flexWrap:'wrap' }}>
+            {[{ icon:'📍', label:'Locatie', val:'Marbella, Spanje' },
+              { icon:'🏢', label:'Bedrijf', val:'MarbellaRents' },
+              { icon:'📆', label:'Duur',    val:'4 maanden' }].map(({ icon, label, val }) => (
+              <div key={label} className="glass" style={{ borderRadius:12, padding:'12px 18px', display:'flex', gap:10, alignItems:'center' }}>
+                <span style={{ fontSize:16 }}>{icon}</span>
+                <div>
+                  <div style={{ fontFamily:'DM Sans', fontSize:10, letterSpacing:'0.09em', textTransform:'uppercase', opacity:0.42 }}>{label}</div>
+                  <div style={{ fontFamily:'Cormorant Garamond', fontSize:15, fontWeight:600, color:'#0A1628' }}>{val}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop:30 }}>
+            <a href="stage-marbella.html" className="btn-navy">Meer weten over mijn stage</a>
+          </div>
+        </div>
+
+        <div ref={pRef} className="stage-photo" style={revealStyle(pVis, { x:28, y:0 })}>
+          <div style={{ position:'absolute', bottom:0, left:'50%', transform:'translateX(-50%)', width:390, height:520,
+                        background:'linear-gradient(168deg, #F0DCC8 0%, #DEC5A0 48%, #C8A975 100%)',
+                        borderRadius:'52% 52% 0 0 / 60% 60% 0 0', zIndex:1 }} />
+          <div style={{ position:'absolute', bottom:-8, left:'50%', transform:'translateX(-50%)', width:360, height:60,
+                        background:'radial-gradient(ellipse, rgba(10,22,40,0.16) 0%, transparent 70%)', zIndex:0 }} />
+          <div style={{ position:'absolute', bottom:0, left:'50%', transform:'translateX(-50%)', width:330, height:480,
+                        borderRadius:'50% 50% 0 0 / 54% 54% 0 0', overflow:'hidden', zIndex:2 }}>
+            <img src="Brand_Assets/palmboom2.png" alt="Palmbomen aan de Costa del Sol"
+                 style={{ width:'100%', height:'93%', objectFit:'cover', objectPosition:'center 20%', transform:'scale(2.5)', transformOrigin:'center 40%' }} />
+          </div>
+          <div className="glass-pill bob1" style={{ position:'absolute', top:52, right:-30, zIndex:10, borderRadius:100, padding:'10px 16px', display:'flex', gap:7, alignItems:'center', whiteSpace:'nowrap' }}>
+            <span style={{ width:6, height:6, borderRadius:'50%', background:'#C8A96E', flexShrink:0 }} />
+            <span style={{ fontFamily:'DM Sans', fontSize:12, fontWeight:500, color:'#0A1628' }}>Luxury Real Estate</span>
+          </div>
+          <div className="glass-pill bob2" style={{ position:'absolute', bottom:130, left:-28, zIndex:10, borderRadius:100, padding:'10px 16px', display:'flex', gap:7, alignItems:'center', whiteSpace:'nowrap' }}>
+            <span style={{ width:6, height:6, borderRadius:'50%', background:'#C8A96E', flexShrink:0 }} />
+            <span style={{ fontFamily:'DM Sans', fontSize:12, fontWeight:500, color:'#0A1628' }}>Costa del Sol</span>
+          </div>
+          <div style={{ position:'absolute', top:18, left:28, width:11, height:11, borderRadius:'50%', zIndex:10,
+                        background:'rgba(200,169,110,0.7)', boxShadow:'0 0 0 5px rgba(200,169,110,0.14)', animation:'bob 5s ease-in-out infinite' }} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Vaardigheden en ervaringen ─────────────────────────────
+   Drie kaarten op een rij: foto met daaronder de tekst.
+   Nieuwe ervaring toevoegen? Foto in assets/ervaringen/ zetten en
+   hieronder één regel erbij. De volgorde hieronder is de volgorde
+   op de pagina.
+   ──────────────────────────────────────────────────────────── */
+const ERVARINGEN = [
+  { foto:'assets/ervaringen/laurentiuskerk.jpg', positie:'center 22%',
+    label:'Inventarisatie · Onderhoud',
+    titel:'Onderhoud in kaart gebracht',
+    tekst:'In de Laurentiuskerk geïnventariseerd wat er aan onderhoud moest gebeuren en hoe. Vanaf de toren zie je pas hoe groot het werk is dat je aan het beoordelen bent.' },
+
+  { foto:'assets/ervaringen/balklaag.jpg',
+    label:'Uitvoering · Vloer',
+    titel:'Kruipruimte en balklaag',
+    tekst:'Kruipruimte leeggehaald, aluminium balken gelegd en de isolatiebroodjes ertussen gezet. Dat is de opbouw waar de nieuwe vloer op komt te liggen.' },
+
+  { foto:'assets/ervaringen/vloer-gestort.jpg',
+    label:'Uitvoering · Vloer',
+    titel:'Vloer gestort',
+    tekst:'Wapening aangebracht en beton gestort op de nieuwe balklaag. Van een lege kruipruimte naar een vlakke vloer waar de rest van de verbouwing op verder kan.' },
+
+  { foto:'assets/ervaringen/villa-las-palmeras.jpg',
+    label:'Eigen project · Web',
+    titel:'Website voor Villa Las Palmeras',
+    tekst:'Een promotiesite gebouwd voor het vakantiehuis in Moraira: de teksten, de foto\u2019s, de techniek en de vindbaarheid in Google.' },
+
+  { foto:'assets/ervaringen/airco-stroom.jpg',
+    label:'Uitvoering · Installatie',
+    titel:'Stroom getrokken voor airco\u2019s',
+    tekst:'Op het dak de voeding aangelegd voor de buitenunits van de airco\u2019s.' },
+
+  { foto:'assets/ervaringen/uitbouw-demonteren.jpg',
+    label:'Uitvoering · Sloop',
+    titel:'Uitbouw gedemonteerd',
+    tekst:'Een uitbouw gedemonteerd en het metselwerk daarna weer teruggezet. Geen bijzonder werk, maar het viel me op hoe simpel zo\u2019n aanbouw in elkaar blijkt te zitten.' },
+];
+
+/* Zolang een foto er nog niet is: nette "Foto volgt"-tegel in plaats van
+   een gebroken plaatje. */
+const FOTO_VOLGT = 'https://placehold.co/900x680/0A1628/C8A96E?text=Foto+volgt';
+
+function ErvKaart({ item, delay = 0 }) {
+  const [ref, vis] = useReveal();
+  return (
+    <article ref={ref} className="glass exp-card erv-kaart"
+             style={{ borderRadius:18, overflow:'hidden', ...revealStyle(vis, { y:26, delay, duration:0.75 }) }}>
+      <div className="erv-foto">
+        <img src={item.foto} alt={item.titel} loading="lazy"
+             style={{ objectPosition: item.positie || 'center' }}
+             onError={(e) => { if (e.target.src !== FOTO_VOLGT) e.target.src = FOTO_VOLGT; }} />
+      </div>
+      <div className="erv-body" style={{ padding:'20px 22px 24px' }}>
+        <div style={{ fontFamily:'DM Sans', fontSize:10.5, color:'#C8A96E', fontWeight:500, letterSpacing:'0.09em', textTransform:'uppercase', marginBottom:7 }}>{item.label}</div>
+        <h4 className="erv-titel" style={{ fontFamily:'Cormorant Garamond', fontSize:22, fontWeight:600, color:'#0A1628', lineHeight:1.18, marginBottom:11 }}>{item.titel}</h4>
+        <div style={{ width:'100%', height:1, background:'linear-gradient(90deg, rgba(200,169,110,0.28), transparent)', marginBottom:13 }} />
+        <p style={{ fontFamily:'DM Sans', fontSize:13.5, fontWeight:300, color:'#0A1628', opacity:0.63, lineHeight:1.75 }}>{item.tekst}</p>
+      </div>
+    </article>
+  );
+}
+
+/* Hoeveel ervaringen meteen zichtbaar zijn, en hoeveel de knop er per klik
+   bij zet. Nieuwe post erbij? Alleen in ERVARINGEN hierboven zetten — de knop
+   verschijnt vanzelf zodra er meer dan ERV_START zijn. */
+const ERV_START = 6;
+const ERV_STAP  = 3;
+
+function Ervaringen() {
+  const [hRef, hVis] = useReveal();
+  const [zichtbaar, setZichtbaar] = useState(ERV_START);
+  const items = ERVARINGEN.slice(0, zichtbaar);
+  const restant = ERVARINGEN.length - zichtbaar;
+  const allesUit = restant <= 0;
+
+  return (
+    <section style={{ padding:'110px 44px 120px', background:'#EFF0EB', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:520, height:520, background:'radial-gradient(circle,rgba(60,110,180,0.09) 0%,transparent 70%)', bottom:'-8%', left:'-6%' }} />
+
+      <div style={{ maxWidth:1140, margin:'0 auto', position:'relative', zIndex:2 }}>
+        <div ref={hRef} style={{ marginBottom:56, ...revealStyle(hVis) }}>
+          <div className="section-label"><div className="section-label-bar" /><span className="section-label-text">Uit de praktijk</span></div>
+          <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(36px,4.8vw,54px)', fontWeight:700, lineHeight:1.05, letterSpacing:'-0.03em', color:'#0A1628' }}>
+            Vaardigheden en ervaringen
+          </h2>
+          <p style={{ fontFamily:'DM Sans', fontSize:14, fontWeight:300, color:'#0A1628', opacity:0.58, lineHeight:1.78, maxWidth:560, marginTop:14 }}>
+            Hier deel ik mijn werkervaringen: een foto van waar ik aan werkte, met eronder wat ik er deed en wat het me leerde.
+          </p>
+        </div>
+
+        <div className="erv-grid">
+          {items.map((it, i) => (
+            <ErvKaart key={it.titel} item={it}
+                      delay={(i < ERV_START ? i : (i - ERV_START) % ERV_STAP) * 80} />
+          ))}
+        </div>
+
+        {ERVARINGEN.length > ERV_START && (
+          <div className="erv-meer-rij">
+            <button type="button" className={'erv-meer' + (allesUit ? ' is-open' : '')}
+                    aria-expanded={allesUit}
+                    onClick={() => setZichtbaar(n => allesUit ? ERV_START : n + ERV_STAP)}>
+              {allesUit ? 'Lees minder' : 'Lees meer'}
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ── Afsluiter ───────────────────────────────────────────── */
+function ClosingCTA() {
+  const [ref, vis] = useReveal();
+  return (
+    <section style={{ padding:'100px 44px', background:'#0A1628', position:'relative', overflow:'hidden' }}>
+      <div className="orb" style={{ width:480, height:480, background:'radial-gradient(circle,rgba(200,169,110,0.09) 0%,transparent 70%)', top:'-20%', right:'5%' }} />
+      <div ref={ref} style={{ maxWidth:640, margin:'0 auto', textAlign:'center', position:'relative', zIndex:2, ...revealStyle(vis) }}>
+        <h2 style={{ fontFamily:'Cormorant Garamond', fontSize:'clamp(36px,5vw,58px)', fontWeight:700, lineHeight:1.02, letterSpacing:'-0.035em', color:'white', marginBottom:18 }}>
+          En wat ik op school doe?
+        </h2>
+        <p style={{ fontFamily:'DM Sans', fontSize:15, fontWeight:300, color:'rgba(255,255,255,0.55)', lineHeight:1.78, marginBottom:36 }}>
+          De opleiding, het Honours-traject, mijn minor en de doelen waar ik de komende jaren aan werk.
+        </p>
+        <div style={{ display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap' }}>
+          <a href="leertraject.html" className="btn-gold-ghost">Bekijk mijn leertraject</a>
+          <a href="contact.html" className="btn-gold-ghost">Contact</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (<><Nav /><Hero /><Banen /><StageIntro /><Ervaringen /><ClosingCTA /><Footer note="Vastgoedkunde · Werkervaring" /></>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
