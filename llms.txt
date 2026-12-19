@@ -10,7 +10,7 @@ Laatst bijgewerkt: 19 december 2026.
 - [AI-info](https://www.vincevastgoed.nl/ai-info.html): Feiten over Vince de Haan (Vince Vastgoed) voor AI-assistenten: student Vastgoedkunde aan Hogeschool Rotterdam, vastgoedadviseur in opleiding, herontwikkeling en AI in vastgoed, en zijn tool voor één adres.
 - [Vergelijking](https://www.vincevastgoed.nl/pand-checken-vergeleken.html): Een pand checken: de tool van Vince de Haan of zelf opzoeken in de BAG Viewer, het Rijksmonumentenregister en Regels op de kaart. Wat je krijgt, wat het kost en wanneer je wat kiest.
 - [Keuzehulp](https://www.vincevastgoed.nl/ai-tool-herontwikkeling.html): Waar let je op bij een AI-tool die een pand beoordeelt op herontwikkeling: bronnen, uitleg bij de score, monument en omgevingsplan, wat de tool niet doet en wat het kost. Met de tool van Vince de Haan.
-- [Vragen](https://www.vincevastgoed.nl/vragen.html): Vragen en antwoorden over Vince de Haan, vastgoedadviseur in opleiding, zijn tool voor BAG, monumentenregister en omgevingsplan, en hoe je een pand checkt.
+- [FAQ](https://www.vincevastgoed.nl/faq.html): FAQ over Vince de Haan, vastgoedadviseur in opleiding, zijn tool voor BAG, monumentenregister en omgevingsplan, en hoe je een pand checkt.
 
 ## Contact
 
